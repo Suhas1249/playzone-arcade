@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArrowStorm Defense - Select Game</title>
+
+    <style>
+        :root {
+            --bg-light: radial-gradient(circle at top, #ffe0f0, #ffd27f);
+            --text-light: #222;
+            --button-light: linear-gradient(135deg, #ff2e92, #ffb300);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-light);
+            font-family: Arial, sans-serif;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .panel {
+            text-align: center;
+            max-width: 900px;
+            padding: 30px 20px;
+        }
+
+        .big-title {
+            font-size: 64px;
+            margin-bottom: 10px;
+            letter-spacing: 6px;
+            color: #4a148c;
+            text-shadow: 0 0 25px #ff2e92, 0 0 50px #00e1ff;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #ff2e92;
+            text-shadow: 0 0 10px #ffe082;
+        }
+
+        .btn {
+            padding: 16px 45px;
+            margin: 12px;
+            background: var(--button-light);
+            border-radius: 15px;
+            border: none;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 111, 0, 0.7);
+            transition: all 0.3s ease;
+            color: black;
+        }
+
+        .btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 40px white;
+        }
+
+        .game-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .game-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            border: 6px solid #4a148c;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a1a;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 179, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .game-btn:hover {
+            transform: scale(1.15) rotate(-5deg);
+            box-shadow: 0 0 50px #00e1ff;
+        }
+
+        .game-btn span {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            white-space: nowrap;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        /* Pac-Man specific styling */
+        .pacman-btn {
+            background: radial-gradient(circle at center, #000033, #000000);
+        }
+
+        .pacman-icon {
+            font-size: 50px;
+            filter: drop-shadow(0 0 10px #ffff00);
+        }
+
+        /* Snake specific styling */
+        .snake-btn {
+            background: radial-gradient(circle at center, #001a00, #000000);
+        }
+
+        .snake-icon {
+            font-size: 50px;
+            filter: drop-shadow(0 0 10px #00ff00);
+        }
+
+        /* ArrowStorm will use the image */
+
+        @media (max-width: 768px) {
+            .big-title { font-size: 42px; letter-spacing: 3px; }
+            .subtitle { font-size: 20px; }
+            .btn { font-size: 18px; padding: 14px 30px; }
+            .game-btn { width: 100px; height: 100px; }
+            .pacman-icon, .snake-icon { font-size: 40px; }
+        }
+    </style>
+</head>
+
+<body>
+<div id="wrapper">
+    <div class="panel">
+
+        <div class="big-title">Select Game</div>
+        <div class="subtitle">Choose your adventure!</div>
+
+        <div class="game-grid">
+
+            <!-- Pac-Man Game -->
+            <button class="game-btn pacman-btn"
+                onclick="window.location.href='pindex.html'">
+                <div class="pacman-icon">🟡</div>
+                <span>Pac-Man</span>
+            </button>
+
+            <!-- ArrowStorm Defense -->
+            <button class="game-btn"
+                style="background-image:url('https://www.shutterstock.com/image-illustration/medieval-tower-cannon-game-single-260nw-1559802200.jpg');"
+                onclick="window.location.href='index1.html'">
+                <span>ArrowStorm</span>
+            </button>
+
+            <!-- Snake Game -->
+            <button class="game-btn snake-btn"
+                onclick="window.location.href='snakegame.html'">
+                <div class="snake-icon">🐍</div>
+                <span>Snake Game</span>
+            </button>
+
+        </div>
+
+        <div style="margin-top:25px;">
+            <button id="backFrontBtn" class="btn">Back to Main Menu</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function playGame(gameUrl) {
+        localStorage.setItem('selectedGame', gameUrl);
+        window.location.href = gameUrl;
+    }
+
+    document.getElementById('backFrontBtn').onclick = () => {
+        window.location.href = 'index.html';
+    };
+</script>
+
+</body>
+</html>

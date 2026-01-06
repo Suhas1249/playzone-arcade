@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Pac-Man Project - Main Menu</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* IMPORTANT: use your background image file here */
+            background: url("1Packman.jpg") center/cover no-repeat fixed;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .panel {
+            background: rgba(0, 0, 0, 0.70);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            padding: 28px 40px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.9);
+            text-align: center;
+            animation: floatIn 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            text-shadow: 0 0 12px #ffeb3b, 0 0 24px #ff9800;
+        }
+        h1 span { color: #ffeb3b; }
+
+        h2 {
+            font-size: 1rem;
+            font-weight: normal;
+            margin-bottom: 22px;
+            color: #ffd180;
+        }
+
+        .btn-row { margin: 10px 0 6px; }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 26px;
+            margin: 6px 10px;
+            border-radius: 999px;
+            border: 2px solid #ffcc00;
+            background: radial-gradient(circle at top, #ffeb3b, #ff6d00);
+            color: #000;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+            background: radial-gradient(circle at top, #ffffff, #ff9800);
+        }
+
+        .btn-secondary {
+            border-color: #80deea;
+            background: radial-gradient(circle at top, #80deea, #00acc1);
+            box-shadow: 0 0 15px rgba(128, 222, 234, 0.8);
+            color: #02121a;
+        }
+        .btn-secondary:hover {
+            background: radial-gradient(circle at top, #e0f7fa, #00bcd4);
+        }
+
+        .info {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #e0f2f1;
+            max-width: 360px;
+        }
+        .info span { color: #ffeb3b; }
+
+        .credits {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #b0bec5;
+        }
+
+        #helpText {
+            display: none;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #ffe082;
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+<div class="panel">
+    <h1><span>PAC</span>-MAN</h1>
+    <h2>Grid Maze • Power Boost • Ghost Chase</h2>
+
+    <div class="btn-row">
+        <button class="btn" onclick="startGame()">▶ Play Game</button>
+        <button class="btn btn-secondary" onclick="toggleHelp()">ℹ How to Play</button>
+    </div>
+
+    <div id="helpText">
+        Use <span>Arrow keys</span> or <span>WASD</span> to move.<br>
+        Eat small dots for score and pink power dots for booster.<br>
+        In power mode (5 seconds) ghosts turn blue and you can eat them.
+    </div>
+
+    <div class="info">
+        Press <span>P</span> in game to pause. Hearts at the top show your lives.
+    </div>
+
+    <div class="credits">
+        Background uses <b>1Packman.jpg</b>. Make sure this file is in the same folder.
+    </div>
+</div>
+
+<script>
+function startGame() {
+    window.location.href = "pacman_grid.html"; // main game file
+}
+function toggleHelp() {
+    const help = document.getElementById("helpText");
+    help.style.display = (help.style.display === "none" || help.style.display === "")
+        ? "block"
+        : "none";
+}
+</script>
+</body>
+</html>

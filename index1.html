@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ArrowStorm Defense – Color Flip</title>
+  <style>
+    :root {
+      --bg-dark: radial-gradient(circle at top, #050509, #3a3a5a);
+      --bg-light: radial-gradient(circle at top, #ffe0f0, #ffd27f);
+      --text-dark: #fff;
+      --text-light: #222;
+      --button-dark: linear-gradient(135deg, #00e1ff, #00ff88);
+      --button-light: linear-gradient(135deg, #ff2e92, #ffb300);
+      --overlay-dark: rgba(0, 0, 0, 0.85);
+      --overlay-light: rgba(255, 255, 255, 0.9);
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    body.light-mode {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    #wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #hud {
+      margin-bottom: 6px;
+      font-size: 14px;
+      display: none;
+      z-index: 10;
+    }
+
+    #hud span { margin-right: 12px; }
+    #hud button {
+      padding: 4px 10px;
+      margin-left: 6px;
+      cursor: pointer;
+      border-radius: 4px;
+      border: none;
+      font-size: 13px;
+    }
+
+    #addTowerBtn { background: #00bfff; color: #fff; }
+    #addMageBtn { background: #ff00ff; color: #fff; }
+    #addCannonBtn { background: #ff5722; color: #fff; }
+    #startWaveBtn { background: #28a745; color: #fff; }
+    #backGameBtn { background: #6c757d; color: #fff; }
+    #upgradeBtn { background: #ffd700; color: #000; }
+    #game { background: transparent; border: 2px solid #fff; z-index: 5; }
+
+    .center-panel {
+      text-align: center;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Home Screen */
+    #homeScreen {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #homeScreen::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.25);
+      z-index: 1;
+    }
+
+    .home-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .big-title {
+      font-size: 72px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 25px #ff2e92, 0 0 50px #00e1ff;
+      color: #4a148c;
+      letter-spacing: 8px;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #ff2e92, 0 0 40px #00e1ff; }
+      to   { text-shadow: 0 0 40px #ff2e92, 0 0 80px #00e1ff; }
+    }
+
+    .subtitle {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #ff2e92;
+      text-shadow: 0 0 15px #ffe082;
+    }
+
+    .description {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #3e2723;
+    }
+
+    .decor-icons {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+
+    .decor-icons img {
+      width: 140px;
+      height: 140px;
+      border-radius: 30%;
+      border: 5px solid #ffb300;
+      box-shadow: 0 0 30px rgba(255, 183, 77, 0.9);
+      transition: transform 0.4s ease;
+    }
+
+    .decor-icons img:hover {
+      transform: scale(1.15) rotate(-5deg);
+    }
+
+    .btn {
+      padding: 18px 50px;
+      margin: 12px;
+      background: var(--button-light);
+      border-radius: 15px;
+      border: none;
+      color: #000;
+      font-size: 26px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 111, 0, 0.7);
+      transition: all 0.4s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 50px rgba(255, 255, 255, 1);
+    }
+
+    /* Overlay & Theme Toggle */
+    #overlay {
+      position: absolute;
+      display: none;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      background: var(--overlay-light);
+      padding: 20px 30px;
+      border-radius: 8px;
+      border: 1px solid #666;
+      color: #000;
+      z-index: 20;
+    }
+
+    #theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background: #333;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 30;
+    }
+
+    #theme-toggle.light-mode {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .big-title { font-size: 48px; letter-spacing: 4px; }
+      .subtitle { font-size: 24px; }
+      .description { font-size: 18px; }
+      .decor-icons img { width: 100px; height: 100px; }
+      .btn { font-size: 22px; padding: 16px 40px; }
+    }
+  </style>
+</head>
+<body class="light-mode">
+  <div id="wrapper">
+    <div id="hud">
+      <span id="livesText">Lives: 10</span>
+      <span id="waveText">Wave: 0 / 2</span>
+      <span id="spawnedText">Enemies: 0</span>
+      <span id="goldText">Gold: 100</span>
+      <button id="startWaveBtn">Start Wave</button>
+      <button id="addTowerBtn">Add Archer (20P)</button>
+      <button id="addMageBtn">Add Mage (30P)</button>
+      <button id="addCannonBtn">Add Cannon (40P)</button>
+      <button id="upgradeBtn">Upgrade (40P)</button>
+      <button id="backGameBtn">Back</button>
+    </div>
+
+    <canvas id="game" width="1000" height="500"></canvas>
+
+    <div id="homeScreen" class="center-panel">
+      <div class="home-content">
+        <div class="big-title">ArrowStorm Defense</div>
+        <div class="subtitle">Color Burst Edition!</div>
+        <p class="description">
+          Defend your rainbow realms from waves of dragons along neon paths with dark crystal towers!
+        </p>
+
+        <div class="decor-icons">
+         <img src="https://www.shutterstock.com/image-illustration/medieval-tower-cannon-game-single-260nw-1559802200.jpg" alt="Cannon Tower">
+          </div>
+
+        <button id="playBtn" class="btn">Play</button>
+      </div>
+    </div>
+
+    <div id="overlay">
+      <h2 id="resultTitle"></h2>
+      <p id="resultDetails"></p>
+      <button id="nextLevelBtn" class="btn">Next Level</button>
+      <button id="backToLevelsBtn" class="btn">Back to Menu</button>
+    </div>
+
+    <button id="theme-toggle">Toggle Theme</button>
+  </div>
+
+  <script>
+    // Polyfill for roundRect
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, width, height, radii) {
+        if (width < 2 * radii) radii = width / 2;
+        if (height < 2 * radii) radii = height / 2;
+        this.beginPath();
+        this.moveTo(x + radii, y);
+        this.arcTo(x + width, y, x + width, y + height, radii);
+        this.arcTo(x + width, y + height, x, y + height, radii);
+        this.arcTo(x, y + height, x, y, radii);
+        this.arcTo(x, y, x + width, y, radii);
+        this.closePath();
+        return this;
+      };
+    }
+
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    const hud = document.getElementById("hud");
+    const livesText = document.getElementById("livesText");
+    const waveText = document.getElementById("waveText");
+    const spawnedText = document.getElementById("spawnedText");
+    const goldText = document.getElementById("goldText");
+    const startWaveBtn = document.getElementById("startWaveBtn");
+    const addTowerBtn = document.getElementById("addTowerBtn");
+    const addMageBtn = document.getElementById("addMageBtn");
+    const addCannonBtn = document.getElementById("addCannonBtn");
+    const upgradeBtn = document.getElementById("upgradeBtn");
+    const backGameBtn = document.getElementById("backGameBtn");
+    const homeScreen = document.getElementById("homeScreen");
+    const playBtn = document.getElementById("playBtn");
+    const overlay = document.getElementById("overlay");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultDetails = document.getElementById("resultDetails");
+    const nextLevelBtn = document.getElementById("nextLevelBtn");
+    const backToLevelsBtn = document.getElementById("backToLevelsBtn");
+    const themeToggle = document.getElementById("theme-toggle");
+
+    const WIDTH = canvas.width;
+    const HEIGHT = canvas.height;
+    const MAX_WAVES = 2;
+    const MAX_TOWERS = 5;
+    const TOTAL_LEVELS = 5;
+
+    let gameState = "home";
+    let currentLevel = 1;
+    let lives = 10;
+    let currentWave = 0;
+    let totalSpawned = 0;
+    let gold = 100;
+    let score = 0;
+    let gameOver = false;
+
+    const WAYPOINTS = [
+      { x: 0,   y: 80 },
+      { x: 200, y: 80 },
+      { x: 220, y: 220 },
+      { x: 70,  y: 240 },
+      { x: 60,  y: 380 },
+      { x: 300, y: 390 },
+      { x: 520, y: 260 },
+      { x: 650, y: 120 },
+      { x: 800, y: 130 }
+    ];
+
+    class Enemy {
+      constructor(type = 0) {
+        this.type = type;
+        this.x = WAYPOINTS[0].x;
+        this.y = WAYPOINTS[0].y;
+        const levelSpeedBonus = (currentLevel - 1) * 0.15;
+        const levelHpBonus = (currentLevel - 1) * 1.5;
+        if (type === 0) {
+          this.speed = 1.2 + levelSpeedBonus;
+          this.baseHp = 3 + levelHpBonus;
+          this.size = 26;
+          this.armor = 0;
+          this.isFlying = false;
+        } else if (type === 1) {
+          this.speed = 0.9 + levelSpeedBonus;
+          this.baseHp = 8 + levelHpBonus * 2;
+          this.size = 34;
+          this.armor = 0;
+          this.isFlying = false;
+        } else if (type === 2) {
+          this.speed = 1.5 + levelSpeedBonus;
+          this.baseHp = 5 + levelHpBonus;
+          this.size = 24;
+          this.armor = 0;
+          this.isFlying = true;
+        } else if (type === 3) {
+          this.speed = 0.8 + levelSpeedBonus;
+          this.baseHp = 10 + levelHpBonus * 2;
+          this.size = 32;
+          this.armor = 0.5;
+          this.isFlying = false;
+        }
+        this.hp = this.baseHp;
+        this.waypointIndex = this.isFlying ? WAYPOINTS.length - 1 : 1;
+        this.alive = true;
+        this.reachedEnd = false;
+      }
+
+      update() {
+        if (this.isFlying) {
+          const target = WAYPOINTS[WAYPOINTS.length - 1];
+          const dx = target.x - this.x;
+          const dy = target.y - this.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < this.speed) {
+            this.alive = false;
+            this.reachedEnd = true;
+          } else {
+            this.x += (dx / dist) * this.speed;
+            this.y += (dy / dist) * this.speed;
+          }
+        } else {
+          if (this.waypointIndex >= WAYPOINTS.length) {
+            this.alive = false;
+            this.reachedEnd = true;
+            return;
+          }
+          const target = WAYPOINTS[this.waypointIndex];
+          const dx = target.x - this.x;
+          const dy = target.y - this.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < this.speed) this.waypointIndex++;
+          else {
+            this.x += (dx / dist) * this.speed;
+            this.y += (dy / dist) * this.speed;
+          }
+        }
+      }
+
+      draw(ctx) {
+        const w = this.size;
+        const h = this.size * 1.4;
+        const bodyColor = this.type === 0 ? "#ff6f61" :
+                          this.type === 1 ? "#d50000" :
+                          this.type === 2 ? "#00bcd4" : "#455a64";
+        const bellyColor = this.type === 2 ? "#b2ebf2" : "#ffccbc";
+
+        ctx.save();
+
+        ctx.fillStyle = bodyColor;
+        ctx.beginPath();
+        ctx.moveTo(this.x - w * 0.4, this.y + h * 0.1);
+        ctx.lineTo(this.x - w * 0.9, this.y + h * 0.5);
+        ctx.lineTo(this.x - w * 0.3, this.y + h * 0.4);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(this.x - w * 0.2, this.y);
+        ctx.lineTo(this.x - w * 0.7, this.y - h * 0.3);
+        ctx.lineTo(this.x - w * 0.1, this.y - h * 0.1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(this.x + w * 0.2, this.y);
+        ctx.lineTo(this.x + w * 0.7, this.y - h * 0.3);
+        ctx.lineTo(this.x + w * 0.1, this.y - h * 0.1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y, w * 0.5, h * 0.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = bellyColor;
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y + h * 0.05, w * 0.25, h * 0.35, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = bodyColor;
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y - h * 0.35, w * 0.4, h * 0.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fff176";
+        ctx.beginPath();
+        ctx.moveTo(this.x - w * 0.15, this.y - h * 0.55);
+        ctx.lineTo(this.x - w * 0.25, this.y - h * 0.8);
+        ctx.lineTo(this.x - w * 0.05, this.y - h * 0.6);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(this.x + w * 0.15, this.y - h * 0.55);
+        ctx.lineTo(this.x + w * 0.25, this.y - h * 0.8);
+        ctx.lineTo(this.x + w * 0.05, this.y - h * 0.6);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(this.x - w * 0.12, this.y - h * 0.37, w * 0.08, 0, Math.PI * 2);
+        ctx.arc(this.x + w * 0.12, this.y - h * 0.37, w * 0.08, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#000";
+        ctx.beginPath();
+        ctx.arc(this.x - w * 0.12, this.y - h * 0.37, w * 0.04, 0, Math.PI * 2);
+        ctx.arc(this.x + w * 0.12, this.y - h * 0.37, w * 0.04, 0, Math.PI * 2);
+        ctx.fill();
+
+        const ratio = Math.max(this.hp, 0) / this.baseHp;
+        ctx.fillStyle = "#4caf50";
+        ctx.fillRect(this.x - w * 0.5, this.y - h * 0.7, ratio * w, 4);
+
+        ctx.restore();
+      }
+    }
+
+    class Bullet {
+      constructor(x, y, target, damage = 1) {
+        this.x = x;
+        this.y = y;
+        this.target = target;
+        this.speed = 5;
+        this.damage = damage;
+        this.alive = true;
+      }
+      update() {
+        if (!this.target.alive) { this.alive = false; return; }
+        const dx = this.target.x - this.x;
+        const dy = this.target.y - this.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < this.speed) {
+          this.target.hp -= this.damage * (1 - this.target.armor);
+          if (this.target.hp <= 0) this.target.alive = false;
+          this.alive = false;
+          return;
+        }
+        this.x += (dx / dist) * this.speed;
+        this.y += (dy / dist) * this.speed;
+      }
+      draw(ctx) {
+        const angle = Math.atan2(this.target.y - this.y, this.target.x - this.x);
+        const len = 12;
+        ctx.strokeStyle = "#ffeb3b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x + Math.cos(angle) * len, this.y + Math.sin(angle) * len);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(this.x + Math.cos(angle) * len, this.y + Math.sin(angle) * len);
+        ctx.lineTo(this.x + Math.cos(angle + 0.4) * (len * 0.5), this.y + Math.sin(angle + 0.4) * (len * 0.5));
+        ctx.lineTo(this.x + Math.cos(angle - 0.4) * (len * 0.5), this.y + Math.sin(angle - 0.4) * (len * 0.5));
+        ctx.closePath();
+        ctx.fillStyle = "#ffeb3b";
+        ctx.fill();
+      }
+    }
+
+    class MageBullet extends Bullet {
+      constructor(x, y, target) {
+        super(x, y, target, 2);
+      }
+      update() {
+        if (!this.target.alive) { this.alive = false; return; }
+        const dx = this.target.x - this.x;
+        const dy = this.target.y - this.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < this.speed) {
+          enemies.forEach(e => {
+            if (Math.hypot(e.x - this.target.x, e.y - this.target.y) < 30) {
+              e.hp -= this.damage * (1 - e.armor);
+              if (e.hp <= 0) e.alive = false;
+            }
+          });
+          this.alive = false;
+          return;
+        }
+        this.x += (dx / dist) * this.speed;
+        this.y += (dy / dist) * this.speed;
+      }
+      draw(ctx) {
+        ctx.fillStyle = "#e040fb";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    class CannonBullet extends Bullet {
+      constructor(x, y, target) {
+        super(x, y, target, 4);
+      }
+      draw(ctx) {
+        ctx.fillStyle = "#ff6d00";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    class Tower {
+      constructor(x, y, level = 1) {
+        this.x = x;
+        this.y = y;
+        this.level = level;
+        this.range = 140 + (level - 1) * 20;
+        this.fireRate = 0.5 - (level - 1) * 0.05;
+        this.cooldown = 0;
+        this.canTargetFlying = true;
+        this.upgradeCost = 40;
+      }
+      upgrade() {
+        if (this.level < 3 && gold >= this.upgradeCost) {
+          gold -= this.upgradeCost;
+          this.level++;
+          this.range += 20;
+          this.fireRate = Math.max(0.2, this.fireRate - 0.05);
+          this.upgradeCost += 20;
+          updateHud();
+        } else if (this.level >= 3) {
+          alert("Max level reached!");
+        } else {
+          alert("Not enough gold! Need " + this.upgradeCost + "g");
+        }
+      }
+      update(dt, enemies, bullets) {
+        if (this.cooldown > 0) { this.cooldown -= dt; return; }
+        let nearest = null, nd = Infinity;
+        for (const e of enemies) {
+          const d = Math.hypot(e.x - this.x, e.y - this.y);
+          if (e.alive && d < this.range && d < nd && (!e.isFlying || this.canTargetFlying)) {
+            nd = d;
+            nearest = e;
+          }
+        }
+        if (nearest) {
+          bullets.push(new Bullet(this.x, this.y, nearest));
+          this.cooldown = this.fireRate;
+        }
+      }
+      draw(ctx, showRange = false) {
+        const w = 26 + (this.level - 1) * 5;
+        const h = 40 + (this.level - 1) * 5;
+        ctx.save();
+        ctx.fillStyle = "#212121";
+        ctx.roundRect(this.x - w / 2, this.y - h / 2 + 6, w, h - 6, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "#00e5ff";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y - h / 2 + 4, w * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#80deea";
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y - h / 2 - 10);
+        ctx.lineTo(this.x - w * 0.6, this.y - h / 2 + 2);
+        ctx.lineTo(this.x + w * 0.6, this.y - h / 2 + 2);
+        ctx.closePath();
+        ctx.fill();
+
+        if (showRange) {
+          ctx.strokeStyle = "rgba(33, 33, 33, 0.3)";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.range, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#ffeb3b";
+        ctx.font = "bold 16px Arial";
+        ctx.fillText(`Lv ${this.level}`, this.x - 10, this.y - h / 2 - 15);
+        ctx.restore();
+      }
+    }
+
+    class MageTower extends Tower {
+      constructor(x, y, level = 1) {
+        super(x, y, level);
+        this.range = 120 + (level - 1) * 15;
+        this.fireRate = 1.5 - (level - 1) * 0.1;
+        this.upgradeCost = 60;
+      }
+      upgrade() {
+        if (this.level < 3 && gold >= this.upgradeCost) {
+          gold -= this.upgradeCost;
+          this.level++;
+          this.range += 15;
+          this.fireRate = Math.max(0.5, this.fireRate - 0.1);
+          this.upgradeCost += 20;
+          updateHud();
+        } else if (this.level >= 3) {
+          alert("Max level reached!");
+        } else {
+          alert("Not enough gold! Need " + this.upgradeCost + "g");
+        }
+      }
+      update(dt, enemies, bullets) {
+        if (this.cooldown > 0) { this.cooldown -= dt; return; }
+        let nearest = null, nd = Infinity;
+        for (const e of enemies) {
+          const d = Math.hypot(e.x - this.x, e.y - this.y);
+          if (e.alive && d < this.range && d < nd && (!e.isFlying || this.canTargetFlying)) {
+            nd = d;
+            nearest = e;
+          }
+        }
+        if (nearest) {
+          bullets.push(new MageBullet(this.x, this.y, nearest));
+          this.cooldown = this.fireRate;
+        }
+      }
+      draw(ctx, showRange = false) {
+        const w = 26 + (this.level - 1) * 5;
+        const h = 40 + (this.level - 1) * 5;
+        ctx.save();
+        ctx.fillStyle = "#311b92";
+        ctx.roundRect(this.x - w / 2, this.y - h / 2 + 6, w, h - 6, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "#e040fb";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y - h / 2 + 4, w * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (showRange) {
+          ctx.strokeStyle = "rgba(49, 27, 146, 0.3)";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.range, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#ffeb3b";
+        ctx.font = "bold 16px Arial";
+        ctx.fillText(`Lv ${this.level}`, this.x - 10, this.y - h / 2 - 15);
+        ctx.restore();
+      }
+    }
+
+    class CannonTower extends Tower {
+      constructor(x, y, level = 1) {
+        super(x, y, level);
+        this.range = 160 + (level - 1) * 25;
+        this.fireRate = 2.0 - (level - 1) * 0.15;
+        this.canTargetFlying = false;
+        this.upgradeCost = 80;
+      }
+      upgrade() {
+        if (this.level < 3 && gold >= this.upgradeCost) {
+          gold -= this.upgradeCost;
+          this.level++;
+          this.range += 25;
+          this.fireRate = Math.max(0.8, this.fireRate - 0.15);
+          this.upgradeCost += 20;
+          updateHud();
+        } else if (this.level >= 3) {
+          alert("Max level reached!");
+        } else {
+          alert("Not enough gold! Need " + this.upgradeCost + "g");
+        }
+      }
+      update(dt, enemies, bullets) {
+        if (this.cooldown > 0) { this.cooldown -= dt; return; }
+        let nearest = null, nd = Infinity;
+        for (const e of enemies) {
+          const d = Math.hypot(e.x - this.x, e.y - this.y);
+          if (e.alive && d < this.range && d < nd && (!e.isFlying || this.canTargetFlying)) {
+            nd = d;
+            nearest = e;
+          }
+        }
+        if (nearest) {
+          bullets.push(new CannonBullet(this.x, this.y, nearest));
+          this.cooldown = this.fireRate;
+        }
+      }
+      draw(ctx, showRange = false) {
+        const w = 30 + (this.level - 1) * 5;
+        const h = 45 + (this.level - 1) * 5;
+        ctx.save();
+        ctx.fillStyle = "#263238";
+        ctx.roundRect(this.x - w / 2, this.y - h / 2 + 6, w, h - 6, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "#ff6d00";
+        ctx.fillRect(this.x - w / 4, this.y - h / 2 - 12, w / 2, 16);
+
+        if (showRange) {
+          ctx.strokeStyle = "rgba(38, 50, 56, 0.3)";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.range, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#ffeb3b";
+        ctx.font = "bold 16px Arial";
+        ctx.fillText(`Lv ${this.level}`, this.x - 10, this.y - h / 2 - 18);
+        ctx.restore();
+      }
+    }
+
+    const enemies = [];
+    const bullets = [];
+    const towers = [new Tower(350, 220)];
+
+    let spawnTimer = 0;
+    let lastTime = performance.now();
+    let placingTower = false;
+    let placingType = null;
+    let waveSpawning = false;
+    let enemiesToSpawn = 0;
+    let selectedTower = null;
+
+    function updateHud() {
+      livesText.textContent = "Lives: " + lives;
+      waveText.textContent = "Wave: " + currentWave + " / " + MAX_WAVES;
+      spawnedText.textContent = "Enemies: " + totalSpawned;
+      goldText.textContent = "Gold: " + gold + " | Score: " + score + " | Lv: " + currentLevel;
+    }
+
+    function addTowerListener(button, type, cost, towerClass) {
+      button.addEventListener("click", () => {
+        if (gameOver || gameState !== "playing") return;
+        if (towers.length >= MAX_TOWERS) {
+          alert("Maximum " + MAX_TOWERS + " towers reached.");
+          return;
+        }
+        if (gold < cost) {
+          alert("Not enough gold!");
+          return;
+        }
+        placingTower = true;
+        placingType = type;
+        canvas.style.cursor = "crosshair";
+        const placeHandler = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          gold -= cost;
+          towers.push(new towerClass(mx, my));
+          placingTower = false;
+          placingType = null;
+          canvas.style.cursor = "default";
+          updateHud();
+          canvas.removeEventListener("click", placeHandler);
+        };
+        canvas.addEventListener("click", placeHandler);
+      });
+    }
+
+    addTowerListener(addTowerBtn, "archer", 20, Tower);
+    addTowerListener(addMageBtn, "mage", 30, MageTower);
+    addTowerListener(addCannonBtn, "cannon", 40, CannonTower);
+
+    canvas.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
+    canvas.addEventListener("click", (e) => {
+      if (gameOver || gameState !== "playing" || placingTower) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      selectedTower = null;
+      for (const t of towers) {
+        if (Math.hypot(mx - t.x, my - t.y) < 30) {
+          selectedTower = t;
+          break;
+        }
+      }
+    });
+
+    canvas.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (gameState !== "playing" || placingTower) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      for (const t of towers) {
+        if (Math.hypot(mx - t.x, my - t.y) < 30) {
+          t.upgrade();
+          break;
+        }
+      }
+    });
+
+    upgradeBtn.addEventListener("click", () => {
+      if (gameOver || gameState !== "playing") return;
+      if (selectedTower) {
+        selectedTower.upgrade();
+      } else {
+        alert("Select a tower to upgrade!");
+      }
+    });
+
+    startWaveBtn.addEventListener("click", () => {
+      if (gameOver || gameState !== "playing") return;
+      if (waveSpawning || enemiesToSpawn > 0 || enemies.length > 0) return;
+      if (currentWave >= MAX_WAVES) return;
+      currentWave++;
+      const baseCount = 8 + (currentLevel - 1) * 3;
+      enemiesToSpawn = baseCount + currentWave * 2;
+      waveSpawning = true;
+      spawnTimer = 0;
+      updateHud();
+    });
+
+    backGameBtn.addEventListener("click", () => {
+      goToHome();
+    });
+
+    function drawPath(ctx) {
+      const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+      gradient.addColorStop(0, "#ffeb3b");
+      gradient.addColorStop(0.5, "#ff4081");
+      gradient.addColorStop(1, "#40c4ff");
+
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 34;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(WAYPOINTS[0].x, WAYPOINTS[0].y);
+      for (let i = 1; i < WAYPOINTS.length; i++) {
+        ctx.lineTo(WAYPOINTS[i].x, WAYPOINTS[i].y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(0,0,0,0.5)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(WAYPOINTS[0].x, WAYPOINTS[0].y);
+      for (let i = 1; i < WAYPOINTS.length; i++) {
+        ctx.lineTo(WAYPOINTS[i].x, WAYPOINTS[i].y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([10, 15]);
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(WAYPOINTS[0].x, WAYPOINTS[0].y);
+      for (let i = 1; i < WAYPOINTS.length; i++) {
+        ctx.lineTo(WAYPOINTS[i].x, WAYPOINTS[i].y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.shadowBlur = 0;
+
+      WAYPOINTS.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = "#212121";
+        ctx.shadowColor = "#ffeb3b";
+        ctx.shadowBlur = 10;
+        ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+    }
+
+    function update(dt) {
+      if (gameState !== "playing" || gameOver) return;
+
+      if (waveSpawning && enemiesToSpawn > 0) {
+        spawnTimer += dt;
+        if (spawnTimer >= 0.8) {
+          spawnTimer = 0;
+          const strongChance = 0.25;
+          const flyingChance = 0.15;
+          const armoredChance = 0.15;
+          let type = 0;
+          const rand = Math.random();
+          if (rand < flyingChance) type = 2;
+          else if (rand < flyingChance + armoredChance) type = 3;
+          else if (rand < flyingChance + armoredChance + strongChance) type = 1;
+          enemies.push(new Enemy(type));
+          enemiesToSpawn--;
+          totalSpawned++;
+          updateHud();
+        }
+        if (enemiesToSpawn <= 0) waveSpawning = false;
+      }
+
+      enemies.forEach(e => e.update());
+
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        if (!enemies[i].alive) {
+          if (enemies[i].reachedEnd) {
+            lives--;
+            if (lives <= 0) {
+              lives = 0;
+              endGame(false);
+            }
+          } else {
+            gold += 5;
+            score += 10; // points per kill
+          }
+          enemies.splice(i, 1);
+          updateHud();
+        }
+      }
+
+      towers.forEach(t => t.update(dt, enemies, bullets));
+
+      bullets.forEach(b => b.update());
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        if (!bullets[i].alive) bullets.splice(i, 1);
+      }
+
+      if (!gameOver && currentWave === MAX_WAVES && enemiesToSpawn === 0 && enemies.length === 0) {
+        endGame(true);
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+      if (gameState === "playing") {
+        const bgGrad = ctx.createRadialGradient(
+          WIDTH / 2, HEIGHT / 2, 50,
+          WIDTH / 2, HEIGHT / 2, WIDTH
+        );
+        bgGrad.addColorStop(0, "#fffde7");
+        bgGrad.addColorStop(0.5, "#ffe0b2");
+        bgGrad.addColorStop(1, "#f8bbd0");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        drawPath(ctx);
+        towers.forEach(t => t.draw(ctx, t === selectedTower || (placingTower && placingType)));
+        enemies.forEach(e => e.draw(ctx));
+        bullets.forEach(b => b.draw(ctx));
+
+        if (gameOver) {
+          ctx.fillStyle = "rgba(0,0,0,0.25)";
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        }
+      }
+    }
+
+    function loop(timestamp) {
+      const dt = (timestamp - lastTime) / 1000;
+      lastTime = timestamp;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    function resetGame() {
+      enemies.length = 0;
+      bullets.length = 0;
+      towers.length = 0;
+      towers.push(new Tower(350, 220));
+      spawnTimer = 0;
+      placingTower = false;
+      placingType = null;
+      waveSpawning = false;
+      enemiesToSpawn = 0;
+      lives = 10;
+      currentWave = 0;
+      totalSpawned = 0;
+      gold = 100 + (currentLevel - 1) * 50;
+      gameOver = false;
+      selectedTower = null;
+      score = 0;
+      updateHud();
+    }
+
+    function goToHome() {
+      gameState = "home";
+      hud.style.display = "none";
+      homeScreen.style.display = "block";
+      overlay.style.display = "none";
+    }
+
+    function startGame() {
+      resetGame();
+      gameState = "playing";
+      hud.style.display = "block";
+      homeScreen.style.display = "none";
+      overlay.style.display = "none";
+    }
+
+    function endGame(won) {
+      gameOver = true;
+      overlay.style.display = "block";
+
+      if (won) {
+        resultTitle.textContent = "Victory!";
+        resultDetails.textContent =
+          "Level " + currentLevel +
+          " cleared. Total dragons: " + totalSpawned +
+          ". Score: " + score + ".";
+
+        if (currentLevel < TOTAL_LEVELS) {
+          nextLevelBtn.style.display = "inline-block";
+          nextLevelBtn.textContent = "Next Level";
+        } else {
+          nextLevelBtn.style.display = "none";
+        }
+        backToLevelsBtn.textContent = "Back to Menu";
+      } else {
+        resultTitle.textContent = "Game Over";
+        resultDetails.textContent =
+          "A dragon reached your base on wave " + currentWave +
+          ". Total dragons: " + totalSpawned +
+          ". Score: " + score + ".";
+
+        nextLevelBtn.style.display = "inline-block";
+        nextLevelBtn.textContent = "Restart";
+        backToLevelsBtn.textContent = "Back to Menu";
+      }
+    }
+
+    playBtn.addEventListener("click", startGame);
+
+    backToLevelsBtn.addEventListener("click", () => {
+      overlay.style.display = "none";
+      goToHome();
+    });
+
+    nextLevelBtn.addEventListener("click", () => {
+      overlay.style.display = "none";
+      if (gameOver && currentWave === MAX_WAVES && enemiesToSpawn === 0 && enemies.length === 0 && currentLevel < TOTAL_LEVELS) {
+        currentLevel++;
+      }
+      startGame();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      document.body.classList.toggle("light-mode");
+      overlay.classList.toggle("light-mode");
+      themeToggle.classList.toggle("light-mode");
+      const btns = document.querySelectorAll(".btn");
+      btns.forEach(b => {
+        b.style.background = document.body.classList.contains("light-mode")
+          ? "linear-gradient(135deg, #ff2e92, #ffb300)"
+          : "linear-gradient(135deg, #00e1ff, #00ff88)";
+      });
+    });
+
+    goToHome();
+    lastTime = performance.now();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
