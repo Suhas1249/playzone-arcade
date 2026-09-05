@@ -2,142 +2,211 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <title>Pac-Man Project - Main Menu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLAYZONE — Pac-Man Classic</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --gold-bright: #ecd3a7;
+            --gold-main: #d8b27c;
+            --pac-gold: #ffcc00;
+            --bg-void: #0d0a08;
+            --card-bg: rgba(14, 10, 8, 0.9);
+            --text-cream: #f4ecdf;
+            --font-serif: 'Cinzel', Georgia, serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
         body {
-            height: 100vh;
+            background-color: var(--bg-void);
+            background-image: 
+                radial-gradient(circle at center, rgba(14, 10, 8, 0.5) 0%, rgba(8, 6, 4, 0.9) 100%),
+                url('vintage_bg.jpg');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            /* IMPORTANT: use your background image file here */
-            background: url("1Packman.jpg") center/cover no-repeat fixed;
-            font-family: Arial, sans-serif;
-            color: #fff;
+            justify-content: center;
+            font-family: var(--font-body);
+            color: var(--text-cream);
+            padding: 30px 20px;
             overflow: hidden;
         }
 
         .panel {
-            background: rgba(0, 0, 0, 0.70);
-            backdrop-filter: blur(6px);
-            border-radius: 20px;
-            padding: 28px 40px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.9);
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 26px;
+            border: 1px solid rgba(216, 178, 124, 0.4);
+            outline: 1px solid rgba(216, 178, 124, 0.18);
+            outline-offset: -7px;
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.92),
+                0 0 40px rgba(255, 204, 0, 0.15),
+                inset 0 0 30px rgba(0, 0, 0, 0.6);
+            max-width: 680px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
             text-align: center;
-            animation: floatIn 0.8s ease-out;
+            backdrop-filter: blur(20px);
+        }
+
+        .top-tag {
+            font-family: var(--font-serif);
+            font-size: 0.76rem;
+            letter-spacing: 0.3em;
+            color: var(--gold-main);
+            text-transform: uppercase;
+            margin-bottom: 8px;
         }
 
         h1 {
-            font-size: 3.2rem;
-            letter-spacing: 0.18em;
+            font-family: var(--font-serif);
+            font-size: 3.6rem;
+            color: var(--pac-gold);
             text-transform: uppercase;
+            letter-spacing: 0.14em;
             margin-bottom: 6px;
-            text-shadow: 0 0 12px #ffeb3b, 0 0 24px #ff9800;
-        }
-        h1 span { color: #ffeb3b; }
-
-        h2 {
-            font-size: 1rem;
-            font-weight: normal;
-            margin-bottom: 22px;
-            color: #ffd180;
+            filter: drop-shadow(0 4px 18px rgba(255, 204, 0, 0.4));
         }
 
-        .btn-row { margin: 10px 0 6px; }
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--gold-bright);
+            margin-bottom: 24px;
+        }
 
-        .btn {
-            display: inline-block;
-            padding: 10px 26px;
-            margin: 6px 10px;
-            border-radius: 999px;
-            border: 2px solid #ffcc00;
-            background: radial-gradient(circle at top, #ffeb3b, #ff6d00);
-            color: #000;
+        .gameInfo {
+            background: rgba(22, 16, 12, 0.7);
+            padding: 22px 26px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(216, 178, 124, 0.22);
+            text-align: left;
+        }
+
+        .gameInfo h3 {
+            color: var(--gold-bright);
+            font-family: var(--font-serif);
             font-size: 1rem;
-            font-weight: bold;
+            letter-spacing: 0.12em;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            text-align: center;
+            border-bottom: 1px solid rgba(216, 178, 124, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .gameInfo p {
+            color: var(--text-cream);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 6px 0;
+        }
+
+        .gameInfo p::before {
+            content: "❖ ";
+            color: var(--pac-gold);
+            margin-right: 6px;
+        }
+
+        .btn-play-pac {
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #100b07;
+            background: linear-gradient(180deg, #ecd3a7 0%, #d8b27c 60%, #b58747 100%);
+            border: 1px solid #fffae8;
+            border-radius: 100px;
             cursor: pointer;
+            transition: all 0.28s ease;
+            box-shadow: 0 8px 25px rgba(216, 178, 124, 0.4);
+            text-transform: uppercase;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .btn-play-pac:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(216, 178, 124, 0.6);
+            background: linear-gradient(180deg, #ffffff 0%, #ecd3a7 50%, #c19453 100%);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 24px;
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
             text-decoration: none;
-            box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-        }
-        .btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
-            background: radial-gradient(circle at top, #ffffff, #ff9800);
-        }
-
-        .btn-secondary {
-            border-color: #80deea;
-            background: radial-gradient(circle at top, #80deea, #00acc1);
-            box-shadow: 0 0 15px rgba(128, 222, 234, 0.8);
-            color: #02121a;
-        }
-        .btn-secondary:hover {
-            background: radial-gradient(circle at top, #e0f7fa, #00bcd4);
+            color: var(--gold-main);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(216, 178, 124, 0.3);
+            border-radius: 100px;
+            transition: all 0.2s ease;
+            cursor: pointer;
         }
 
-        .info {
-            margin-top: 10px;
-            font-size: 0.9rem;
-            color: #e0f2f1;
-            max-width: 360px;
-        }
-        .info span { color: #ffeb3b; }
-
-        .credits {
-            margin-top: 10px;
-            font-size: 0.8rem;
-            color: #b0bec5;
+        .btn-back:hover {
+            background: rgba(216, 178, 124, 0.15);
+            color: #fff;
+            border-color: var(--gold-bright);
         }
 
-        #helpText {
-            display: none;
-            margin-top: 8px;
-            font-size: 0.9rem;
-            color: #ffe082;
-        }
-
-        @keyframes floatIn {
-            from { opacity: 0; transform: translateY(20px) scale(0.95); }
-            to   { opacity: 1; transform: translateY(0) scale(1); }
+        @media (max-width: 600px) {
+            .panel { padding: 32px 20px; }
+            h1 { font-size: 2.6rem; }
         }
     </style>
 </head>
 <body>
-<div class="panel">
-    <h1><span>PAC</span>-MAN</h1>
-    <h2>Grid Maze • Power Boost • Ghost Chase</h2>
+    <div class="panel">
+        <div class="top-tag">CLASSIC MAZE ADVENTURE</div>
+        <h1>PAC-MAN</h1>
+        <div class="subtitle">Grid Maze &bull; Power Boost &bull; Ghost Chase</div>
+        
+        <div class="gameInfo">
+            <h3>How to Play</h3>
+            <p>Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to steer Pac-Man through the maze</p>
+            <p>Eat small yellow dots for continuous points</p>
+            <p>Eat glowing Power Pellets to turn the ghosts blue for bonus multipliers</p>
+            <p>Press <strong>P</strong> at any time to pause or resume</p>
+            <p>Clear all dots on the grid to advance</p>
+        </div>
 
-    <div class="btn-row">
-        <button class="btn" onclick="startGame()">▶ Play Game</button>
-        <button class="btn btn-secondary" onclick="toggleHelp()">ℹ How to Play</button>
+        <button class="btn-play-pac" onclick="startGame()">▶ Play Game</button>
+        <br>
+        <a href="levels.html" class="btn-back">&larr; Back to Select Game</a>
     </div>
 
-    <div id="helpText">
-        Use <span>Arrow keys</span> or <span>WASD</span> to move.<br>
-        Eat small dots for score and pink power dots for booster.<br>
-        In power mode (5 seconds) ghosts turn blue and you can eat them.
-    </div>
-
-    <div class="info">
-        Press <span>P</span> in game to pause. Hearts at the top show your lives.
-    </div>
-
-    <div class="credits">
-        Background uses <b>1Packman.jpg</b>. Make sure this file is in the same folder.
-    </div>
-</div>
-
-<script>
-function startGame() {
-    window.location.href = "pacman_grid.html"; // main game file
-}
-function toggleHelp() {
-    const help = document.getElementById("helpText");
-    help.style.display = (help.style.display === "none" || help.style.display === "")
-        ? "block"
-        : "none";
-}
-</script>
+    <script>
+        function startGame() {
+            window.location.href = "pacman_grid.html";
+        }
+    </script>
 </body>
 </html>

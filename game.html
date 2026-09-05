@@ -526,7 +526,7 @@ body {
         }
 
         function goToMenu() {
-            window.location.href = 'index.html';
+            window.location.href = 'levels.html';
         }
 
         function init() {
@@ -547,13 +547,7 @@ body {
             gameLoop(0);
         }
 
-        // Check if coming from start page
-        if (!sessionStorage.getItem('startGame')) {
-            window.location.href = 'index.html';
-        } else {
-            sessionStorage.removeItem('startGame');
-            init();
-        }
+        init();
     </script>
 </body>
 </html>
