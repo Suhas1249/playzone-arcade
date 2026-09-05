@@ -3,43 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PLAYZONE ARCADE — Classic Retro Games, Reimagined</title>
+    <title>PLAYZONE — Classic Retro Arcade Experience</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cinzel+Decorative:wght@700&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-void: #06070a;
-            --bg-panel: rgba(14, 17, 24, 0.78);
-            --bg-card: rgba(20, 24, 34, 0.65);
-            --bg-card-hover: rgba(28, 34, 48, 0.85);
+            --gold-light: #fef0cd;
+            --gold-bright: #ecd3a7;
+            --gold-main: #d8b27c;
+            --gold-deep: #b98e51;
+            --gold-dark: #6e4e24;
             
-            --gold-primary: #e5b95f;
-            --gold-light: #ffd778;
-            --gold-glow: rgba(229, 185, 95, 0.35);
+            --bg-void: #0d0a08;
+            --card-bg: rgba(14, 10, 8, 0.88);
+            --card-inner: rgba(18, 14, 11, 0.75);
             
-            --cyan-neon: #00f2fe;
-            --cyan-glow: rgba(0, 242, 254, 0.35);
+            --text-cream: #f4ecdf;
+            --text-gold: #d8b27c;
+            --text-muted: #a69685;
+            --text-dark: #1b120a;
             
-            --ruby-neon: #ff2a6d;
-            --ruby-glow: rgba(255, 42, 109, 0.35);
+            --border-gold: rgba(216, 178, 124, 0.35);
+            --border-subtle: rgba(216, 178, 124, 0.18);
             
-            --emerald-neon: #05d550;
-            
-            --text-primary: #f5f6fa;
-            --text-secondary: #9da3b4;
-            --text-muted: #62697b;
-            
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-glow: rgba(229, 185, 95, 0.4);
-            
-            --font-display: 'Outfit', sans-serif;
-            --font-classic: 'Cinzel', serif;
-            --font-pixel: 'Press Start 2P', monospace;
-            --font-ui: 'Space Grotesk', sans-serif;
+            --font-serif: 'Cinzel', Georgia, serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-editorial: 'Playfair Display', serif;
         }
 
         * {
@@ -51,471 +44,420 @@
 
         body {
             background-color: var(--bg-void);
-            color: var(--text-primary);
-            font-family: var(--font-display);
+            background-image: 
+                radial-gradient(circle at center, rgba(14, 10, 8, 0.45) 0%, rgba(8, 6, 4, 0.88) 100%),
+                url('vintage_bg.jpg');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
+            font-family: var(--font-body);
+            color: var(--text-cream);
+            padding: 40px 20px;
             overflow-x: hidden;
             position: relative;
-            padding: 30px 20px;
         }
 
-        /* Canvas Particle Background */
-        #starfield {
+        /* Ambient Room Vignette */
+        .vignette-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Ambient luxury gradients */
-        .ambient-glow {
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            filter: blur(140px);
-            opacity: 0.18;
+            box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.85);
             pointer-events: none;
             z-index: 1;
-            transition: all 0.8s ease;
-        }
-        .glow-1 {
-            top: -150px;
-            left: 10%;
-            background: radial-gradient(circle, #e5b95f, #ff2a6d);
-        }
-        .glow-2 {
-            bottom: -150px;
-            right: 10%;
-            background: radial-gradient(circle, #00f2fe, #7928ca);
         }
 
-        /* Scanline Overlay for subtle classic arcade texture */
-        .scanlines {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                rgba(18, 16, 16, 0) 50%, 
-                rgba(0, 0, 0, 0.25) 50%
-            ), linear-gradient(
-                90deg,
-                rgba(255, 0, 0, 0.02),
-                rgba(0, 255, 0, 0.01),
-                rgba(0, 255, 0, 0.02)
-            );
-            background-size: 100% 4px, 6px 100%;
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0.6;
-        }
-
-        /* Main Master Container */
-        .arcade-cabinet-wrapper {
+        /* Central Vintage Luxury Card Container */
+        .vintage-card-wrapper {
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 1080px;
-            background: var(--bg-panel);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-radius: 28px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            max-width: 820px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 26px;
+            border: 1px solid var(--border-gold);
+            outline: 1px solid var(--border-subtle);
+            outline-offset: -8px;
             box-shadow: 
-                0 30px 90px rgba(0, 0, 0, 0.85),
-                0 0 0 1px rgba(229, 185, 95, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            padding: 48px 40px;
+                0 30px 100px rgba(0, 0, 0, 0.92),
+                0 0 50px rgba(185, 142, 81, 0.12),
+                inset 0 0 40px rgba(0, 0, 0, 0.6);
+            padding: 46px 44px;
+            text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            text-align: center;
-            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+            transition: all 0.4s ease;
         }
 
-        .arcade-cabinet-wrapper:hover {
-            border-color: rgba(229, 185, 95, 0.3);
+        .vintage-card-wrapper:hover {
             box-shadow: 
-                0 35px 100px rgba(0, 0, 0, 0.9),
-                0 0 40px rgba(229, 185, 95, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                0 35px 110px rgba(0, 0, 0, 0.95),
+                0 0 70px rgba(216, 178, 124, 0.2),
+                inset 0 0 40px rgba(0, 0, 0, 0.7);
+            border-color: rgba(216, 178, 124, 0.55);
         }
 
-        /* Top Header Badge */
-        .arcade-badge {
-            display: inline-flex;
+        /* Ornate Corner Brass Filigrees */
+        .corner-filigree {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .corner-tl { top: 12px; left: 12px; }
+        .corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+        .corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+        .corner-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+        /* Top Emblem & Established Tag */
+        .top-emblem-wrap {
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 10px;
-            padding: 7px 18px;
-            background: rgba(229, 185, 95, 0.08);
-            border: 1px solid rgba(229, 185, 95, 0.25);
-            border-radius: 100px;
+            margin-bottom: 8px;
+        }
+
+        .gamepad-icon-gold {
+            width: 38px;
+            height: 24px;
+            color: var(--gold-bright);
+            filter: drop-shadow(0 2px 8px rgba(216, 178, 124, 0.5));
+            margin-bottom: 8px;
+        }
+
+        .est-line-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-serif);
             font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 3px;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            color: var(--gold-main);
             text-transform: uppercase;
-            color: var(--gold-light);
-            margin-bottom: 24px;
-            backdrop-filter: blur(8px);
         }
 
-        .badge-dot {
-            width: 7px;
-            height: 7px;
-            background-color: var(--emerald-neon);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--emerald-neon);
-            animation: pulseDot 2s infinite ease-in-out;
+        .est-rule {
+            width: 44px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
         }
 
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.85); }
-        }
-
-        /* Brand Logo Typography */
-        .brand-title-wrap {
-            position: relative;
-            margin-bottom: 12px;
-        }
-
+        /* Main PLAYZONE Title */
         .brand-title {
-            font-family: var(--font-classic);
-            font-size: 4.6rem;
-            font-weight: 900;
-            letter-spacing: 12px;
+            font-family: var(--font-serif);
+            font-size: 4.8rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
-            background: linear-gradient(180deg, #ffffff 0%, #f0e2be 40%, #d8ad56 80%, #94712d 100%);
+            line-height: 1.1;
+            margin-top: 6px;
+            margin-bottom: 6px;
+            background: linear-gradient(
+                180deg, 
+                #ffffff 0%, 
+                #fff2d1 22%, 
+                #ecd3a7 45%, 
+                #d8b27c 65%, 
+                #a8793b 88%, 
+                #5a3d1b 100%
+            );
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            line-height: 1.1;
-            filter: drop-shadow(0 4px 20px rgba(229, 185, 95, 0.35));
+            filter: drop-shadow(0 4px 18px rgba(216, 178, 124, 0.4)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.95));
             transition: all 0.3s ease;
         }
 
         .brand-title:hover {
-            filter: drop-shadow(0 6px 30px rgba(229, 185, 95, 0.6));
+            filter: drop-shadow(0 6px 26px rgba(216, 178, 124, 0.65)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.95));
         }
 
-        .brand-subtitle {
-            font-family: var(--font-ui);
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            color: var(--cyan-neon);
-            text-shadow: 0 0 16px rgba(0, 242, 254, 0.45);
-            margin-bottom: 16px;
-        }
-
-        .brand-description {
-            max-width: 620px;
-            font-size: 1.02rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-            margin-bottom: 40px;
-            font-weight: 400;
-        }
-
-        /* Action Buttons Row */
-        .cta-row {
+        /* Tagline: FUN • ENERGETIC • SIMPLE */
+        .brand-sub-tagline {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 18px;
-            flex-wrap: wrap;
-            margin-bottom: 48px;
-            width: 100%;
+            gap: 14px;
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 24px;
+            opacity: 0.95;
         }
 
-        .btn-primary {
-            display: inline-flex;
+        .diamond-sep {
+            font-size: 0.65rem;
+            color: var(--gold-main);
+            opacity: 0.7;
+        }
+
+        /* Introductory Paragraph */
+        .hero-description {
+            max-width: 580px;
+            font-family: var(--font-editorial);
+            font-size: 1.06rem;
+            color: var(--text-cream);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            font-style: italic;
+            opacity: 0.92;
+        }
+
+        /* Buttons Section */
+        .action-buttons-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 440px;
+            margin-bottom: 34px;
+        }
+
+        /* 1. Primary Gold Pill Button */
+        .btn-start-playing {
+            display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            padding: 16px 36px;
-            font-family: var(--font-ui);
-            font-size: 0.95rem;
+            width: 100%;
+            padding: 16px 28px;
+            background: linear-gradient(
+                180deg, 
+                #fdedcc 0%, 
+                #ecd3a7 30%, 
+                #d8b27c 70%, 
+                #b58747 100%
+            );
+            color: var(--text-dark);
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             text-decoration: none;
-            color: #0d0f15;
-            background: linear-gradient(135deg, #ffd778 0%, #e5b95f 50%, #c4963c 100%);
             border-radius: 100px;
-            border: 1px solid #ffe9a6;
+            border: 1px solid #fffae8;
             box-shadow: 
-                0 10px 30px rgba(229, 185, 95, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+                0 10px 30px rgba(0, 0, 0, 0.6),
+                0 4px 15px rgba(216, 178, 124, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -2px 0 rgba(100, 68, 25, 0.3);
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
-            overflow: hidden;
         }
 
-        .btn-primary:hover {
-            transform: translateY(-3px) scale(1.02);
+        .btn-start-playing:hover {
+            transform: translateY(-2px) scale(1.015);
+            background: linear-gradient(
+                180deg, 
+                #ffffff 0%, 
+                #fdedcc 30%, 
+                #e5c28c 70%, 
+                #c19453 100%
+            );
             box-shadow: 
-                0 15px 40px rgba(229, 185, 95, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+                0 14px 40px rgba(0, 0, 0, 0.7),
+                0 6px 22px rgba(216, 178, 124, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
             color: #000;
         }
 
-        .btn-secondary {
-            display: inline-flex;
+        .btn-start-playing svg {
+            width: 22px;
+            height: 18px;
+            fill: var(--text-dark);
+        }
+
+        .btn-arrow-right {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-left: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-start-playing:hover .btn-arrow-right {
+            transform: translateX(4px);
+        }
+
+        /* 2. Secondary Dark Outline Button */
+        .btn-about-games {
+            display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 16px 32px;
-            font-family: var(--font-ui);
-            font-size: 0.95rem;
+            width: 100%;
+            padding: 13px 24px;
+            background: rgba(20, 15, 12, 0.75);
+            color: var(--gold-bright);
+            font-family: var(--font-serif);
+            font-size: 0.92rem;
             font-weight: 600;
-            letter-spacing: 1.5px;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             text-decoration: none;
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.05);
             border-radius: 100px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
+            border: 1px solid rgba(216, 178, 124, 0.45);
+            backdrop-filter: blur(8px);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
         }
 
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-3px);
-            color: #fff;
+        .btn-about-games:hover {
+            background: rgba(35, 26, 20, 0.9);
+            border-color: var(--gold-bright);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(216, 178, 124, 0.25);
+            transform: translateY(-2px);
         }
 
-        /* Game Showcase Grid - 3 Luxury Interactive Cards */
-        .games-grid {
+        .btn-about-games .btn-arrow-right {
+            color: var(--gold-main);
+        }
+
+        /* 3 Game Cards Row */
+        .game-cards-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            gap: 18px;
             width: 100%;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
-        .game-card {
-            background: var(--bg-card);
+        .arcade-card {
+            background: var(--card-inner);
             border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            padding: 28px 24px;
-            text-align: left;
+            border-radius: 18px;
+            padding: 24px 16px;
             text-decoration: none;
             color: inherit;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            backdrop-filter: blur(12px);
-        }
-
-        .game-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: transparent;
-            transition: background 0.3s ease;
-        }
-
-        .game-card.card-pacman:hover::before {
-            background: linear-gradient(90deg, #ffd778, #ff9800);
-        }
-        .game-card.card-snake:hover::before {
-            background: linear-gradient(90deg, #00f2fe, #05d550);
-        }
-        .game-card.card-arrow:hover::before {
-            background: linear-gradient(90deg, #ff2a6d, #e5b95f);
-        }
-
-        .game-card:hover {
-            background: var(--bg-card-hover);
-            transform: translateY(-8px);
-            border-color: rgba(255, 255, 255, 0.22);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-        }
-
-        .game-card.card-pacman:hover {
-            box-shadow: 0 20px 45px rgba(229, 185, 95, 0.2);
-            border-color: rgba(229, 185, 95, 0.4);
-        }
-        .game-card.card-snake:hover {
-            box-shadow: 0 20px 45px rgba(0, 242, 254, 0.2);
-            border-color: rgba(0, 242, 254, 0.4);
-        }
-        .game-card.card-arrow:hover {
-            box-shadow: 0 20px 45px rgba(255, 42, 109, 0.2);
-            border-color: rgba(255, 42, 109, 0.4);
-        }
-
-        .card-top {
-            display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            outline: 1px solid transparent;
+            outline-offset: -4px;
         }
 
-        .game-icon-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
+        .arcade-card:hover {
+            background: rgba(32, 24, 18, 0.9);
+            border-color: var(--gold-main);
+            outline-color: rgba(216, 178, 124, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.75),
+                0 0 20px rgba(216, 178, 124, 0.2);
+        }
+
+        /* Custom Pixel Game Icons */
+        .pixel-icon-wrap {
+            width: 54px;
+            height: 54px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: transform 0.3s ease;
-        }
-
-        .game-card:hover .game-icon-box {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .game-badge {
-            font-family: var(--font-ui);
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .game-name {
-            font-family: var(--font-ui);
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .game-genre {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
             margin-bottom: 12px;
-        }
-
-        .card-pacman .game-genre { color: var(--gold-primary); }
-        .card-snake .game-genre { color: var(--cyan-neon); }
-        .card-arrow .game-genre { color: var(--ruby-neon); }
-
-        .game-desc {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            margin-bottom: 22px;
-        }
-
-        .card-action {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-family: var(--font-ui);
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            color: var(--text-muted);
-            transition: color 0.3s ease;
-        }
-
-        .game-card:hover .card-action {
-            color: var(--text-primary);
-        }
-
-        .action-arrow {
             transition: transform 0.3s ease;
         }
 
-        .game-card:hover .action-arrow {
-            transform: translateX(4px);
+        .arcade-card:hover .pixel-icon-wrap {
+            transform: scale(1.12);
         }
 
-        /* Footer Metadata Bar */
-        .arcade-footer {
-            width: 100%;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
+        .game-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 4px;
+        }
+
+        .game-card-desc {
+            font-family: var(--font-body);
             font-size: 0.82rem;
             color: var(--text-muted);
+            font-weight: 400;
         }
 
-        .footer-credits a {
-            color: var(--gold-light);
+        /* Ornate Bottom Quote & Slogan Divider */
+        .bottom-slogan-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .slogan-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(216, 178, 124, 0.4), transparent);
+        }
+
+        .slogan-text {
+            font-family: var(--font-serif);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            opacity: 0.85;
+            white-space: nowrap;
+        }
+
+        /* Footer Credits */
+        .vintage-footer {
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            line-height: 1.5;
+        }
+
+        .vintage-footer a {
+            color: var(--gold-bright);
             text-decoration: none;
             font-weight: 600;
             transition: color 0.2s ease;
         }
 
-        .footer-credits a:hover {
-            color: #fff;
-            text-shadow: 0 0 10px rgba(229, 185, 95, 0.5);
+        .vintage-footer a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(216, 178, 124, 0.6);
         }
 
-        .footer-telemetry {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            font-family: var(--font-ui);
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 3px 8px;
-            border-radius: 4px;
-            background: rgba(5, 213, 80, 0.1);
-            color: var(--emerald-neon);
-            border: 1px solid rgba(5, 213, 80, 0.25);
-        }
-
-        /* Interactive Modal for About Games & Manual */
+        /* Interactive Modal for "About Games" */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.82);
-            backdrop-filter: blur(16px);
+            background: rgba(6, 4, 3, 0.85);
+            backdrop-filter: blur(14px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -531,20 +473,22 @@
         }
 
         .modal-box {
-            background: #11141c;
-            border: 1px solid rgba(229, 185, 95, 0.35);
-            border-radius: 24px;
+            background: #120e0b;
+            border: 1px solid var(--gold-main);
+            outline: 1px solid rgba(216, 178, 124, 0.2);
+            outline-offset: -6px;
+            border-radius: 20px;
             width: 100%;
-            max-width: 640px;
-            padding: 36px 32px;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(229, 185, 95, 0.15);
+            max-width: 600px;
+            padding: 34px 30px;
+            box-shadow: 0 25px 90px rgba(0, 0, 0, 0.95), 0 0 40px rgba(216, 178, 124, 0.2);
             position: relative;
             text-align: left;
-            animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        @keyframes modalPop {
-            from { transform: scale(0.92) translateY(20px); }
+        @keyframes modalFadeIn {
+            from { transform: scale(0.93) translateY(15px); }
             to { transform: scale(1) translateY(0); }
         }
 
@@ -552,25 +496,25 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(216, 178, 124, 0.25);
+            padding-bottom: 12px;
         }
 
         .modal-title {
-            font-family: var(--font-classic);
-            font-size: 1.5rem;
-            letter-spacing: 2px;
-            color: var(--gold-light);
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            letter-spacing: 0.15em;
+            color: var(--gold-bright);
         }
 
-        .modal-close {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-secondary);
-            font-size: 1.2rem;
-            width: 36px;
-            height: 36px;
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(216, 178, 124, 0.3);
+            color: var(--gold-bright);
+            font-size: 1.3rem;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -579,331 +523,293 @@
             transition: all 0.2s ease;
         }
 
-        .modal-close:hover {
-            background: var(--ruby-neon);
-            color: #fff;
-            border-color: var(--ruby-neon);
+        .modal-close-btn:hover {
+            background: var(--gold-main);
+            color: #000;
         }
 
-        .modal-item {
-            margin-bottom: 18px;
+        .game-guide-item {
+            margin-bottom: 16px;
             padding: 14px 16px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(216, 178, 124, 0.15);
         }
 
-        .modal-item h4 {
-            font-family: var(--font-ui);
-            font-size: 1.05rem;
+        .game-guide-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-bright);
             margin-bottom: 6px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .modal-item p {
+        .game-guide-item p {
             font-size: 0.88rem;
-            color: var(--text-secondary);
+            color: var(--text-cream);
             line-height: 1.5;
+            opacity: 0.88;
         }
 
         /* Responsive Breakpoints */
-        @media (max-width: 900px) {
-            .games-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
+        @media (max-width: 768px) {
+            .vintage-card-wrapper {
+                padding: 36px 22px;
+                border-radius: 20px;
             }
             .brand-title {
-                font-size: 3.4rem;
-                letter-spacing: 8px;
+                font-size: 3.2rem;
+                letter-spacing: 0.14em;
             }
-            .arcade-cabinet-wrapper {
-                padding: 36px 24px;
+            .brand-sub-tagline {
+                font-size: 0.76rem;
+                letter-spacing: 0.22em;
+            }
+            .game-cards-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .bottom-slogan-wrap {
+                display: none;
             }
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 480px) {
             .brand-title {
                 font-size: 2.5rem;
-                letter-spacing: 4px;
+                letter-spacing: 0.1em;
             }
-            .brand-subtitle {
+            .btn-start-playing {
+                font-size: 0.95rem;
+                padding: 14px 20px;
+            }
+            .btn-about-games {
                 font-size: 0.85rem;
-                letter-spacing: 3px;
-            }
-            .cta-row {
-                flex-direction: column;
-                width: 100%;
-            }
-            .btn-primary, .btn-secondary {
-                width: 100%;
-            }
-            .arcade-footer {
-                flex-direction: column;
-                text-align: center;
+                padding: 12px 18px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Dynamic Interactive Starfield Canvas -->
-    <canvas id="starfield"></canvas>
+    <!-- Ambient Vignette Layer -->
+    <div class="vignette-overlay"></div>
 
-    <!-- Ambient Luxury Colored Backlights -->
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
-
-    <!-- Scanline Subtle Texture -->
-    <div class="scanlines"></div>
-
-    <!-- Main Arcade Portal Container -->
-    <main class="arcade-cabinet-wrapper">
+    <!-- Main Vintage Plaque / Card -->
+    <main class="vintage-card-wrapper">
         
-        <!-- Top Status Badge -->
-        <div class="arcade-badge">
-            <span class="badge-dot"></span>
-            <span>Retro Arcade Suite &bull; Master Edition</span>
+        <!-- Ornate Corner Filigree SVG Ornaments -->
+        <svg class="corner-filigree corner-tl" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
+        <svg class="corner-filigree corner-tr" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
+        <svg class="corner-filigree corner-bl" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
+        <svg class="corner-filigree corner-br" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
+
+        <!-- Top Emblem & Established Tag -->
+        <div class="top-emblem-wrap">
+            <svg class="gamepad-icon-gold" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.5 7.5C19.5 7.5 21 9 21 11v4c0 1.7-1.3 3-3 3-1.2 0-2.3-.7-2.8-1.8L14.4 14H9.6l-.8 2.2C8.3 17.3 7.2 18 6 18c-1.7 0-3-1.3-3-3v-4c0-2 1.5-3.5 3.5-3.5h11zM9 10H8V9H7v1H6v1h1v1h1v-1h1v-1zm7.5 1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm1.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm0 3a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm1.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/>
+            </svg>
+            
+            <div class="est-line-wrap">
+                <span class="est-rule"></span>
+                <span>EST. 2026</span>
+                <span class="est-rule"></span>
+            </div>
         </div>
 
-        <!-- Brand Typography -->
-        <div class="brand-title-wrap">
-            <h1 class="brand-title">PLAYZONE</h1>
+        <!-- Brand Title -->
+        <h1 class="brand-title">PLAYZONE</h1>
+
+        <!-- Slogan -->
+        <div class="brand-sub-tagline">
+            <span>FUN</span>
+            <span class="diamond-sep">❖</span>
+            <span>ENERGETIC</span>
+            <span class="diamond-sep">❖</span>
+            <span>SIMPLE</span>
         </div>
-        
-        <div class="brand-subtitle">Classic Gaming &bull; Engineered For Mastery</div>
-        
-        <p class="brand-description">
-            Experience timeless arcade classics reimagined with responsive physics, high-frame-rate rendering, and zero latency. Pick your adventure below.
+
+        <!-- Description -->
+        <p class="hero-description">
+            Step into the ultimate gaming experience with classic arcade games, modern twists, and endless fun!
         </p>
 
-        <!-- CTA Action Buttons -->
-        <div class="cta-row">
-            <a href="levels.html" class="btn-primary" id="btnPlayMaster">
-                <span>⚡ Launch Arcade</span>
-                <span>&rarr;</span>
+        <!-- Interactive Buttons -->
+        <div class="action-buttons-wrap">
+            <a href="levels.html" class="btn-start-playing" id="btnStartPlaying">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17.5 7.5C19.5 7.5 21 9 21 11v4c0 1.7-1.3 3-3 3-1.2 0-2.3-.7-2.8-1.8L14.4 14H9.6l-.8 2.2C8.3 17.3 7.2 18 6 18c-1.7 0-3-1.3-3-3v-4c0-2 1.5-3.5 3.5-3.5h11zM9 10H8V9H7v1H6v1h1v1h1v-1h1v-1zm7.5 1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm1.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm0 3a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm1.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/>
+                </svg>
+                <span>START PLAYING</span>
+                <span class="btn-arrow-right">&rsaquo;</span>
             </a>
-            <button class="btn-secondary" onclick="openManualModal()">
-                <span>📖 Arcade Manual</span>
+
+            <button class="btn-about-games" onclick="openAboutModal()">
+                <span>ⓘ</span>
+                <span>ABOUT GAMES</span>
+                <span class="btn-arrow-right">&rsaquo;</span>
             </button>
         </div>
 
-        <!-- 3 Luxury Interactive Game Cards -->
-        <div class="games-grid">
+        <!-- 3 Classic Game Cards -->
+        <div class="game-cards-row">
             
-            <!-- Card 1: Pac-Man -->
-            <a href="pacman_grid.html" class="game-card card-pacman">
-                <div>
-                    <div class="card-top">
-                        <div class="game-icon-box">🟡</div>
-                        <span class="game-badge">CLASSIC MAZE</span>
-                    </div>
-                    <div class="game-name">PAC-MAN</div>
-                    <div class="game-genre">Labyrinth Strategy</div>
-                    <p class="game-desc">
-                        Navigate the grid, collect power pellets, outwit dynamic ghost AI patrol routes, and claim the high score.
-                    </p>
+            <!-- 1. PAC-MAN -->
+            <a href="pacman_grid.html" class="arcade-card">
+                <div class="pixel-icon-wrap">
+                    <!-- Crisp Pixel Gold Pacman -->
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+                        <circle cx="10" cy="12" r="8" fill="#e5be79"/>
+                        <path d="M10 12L18 8V16L10 12Z" fill="#120e0b"/>
+                        <circle cx="16" cy="12" r="1.5" fill="#ecd3a7"/>
+                        <circle cx="21" cy="12" r="1.5" fill="#ecd3a7"/>
+                    </svg>
                 </div>
-                <div class="card-action">
-                    <span>Play Pac-Man</span>
-                    <span class="action-arrow">&rarr;</span>
-                </div>
+                <div class="game-card-title">PAC-MAN</div>
+                <div class="game-card-desc">Classic maze chase</div>
             </a>
 
-            <!-- Card 2: Cyber Snake -->
-            <a href="snakegame.html" class="game-card card-snake">
-                <div>
-                    <div class="card-top">
-                        <div class="game-icon-box">🐍</div>
-                        <span class="game-badge">REFLEX ARENA</span>
-                    </div>
-                    <div class="game-name">CYBER SNAKE</div>
-                    <div class="game-genre">Slither &amp; Survive</div>
-                    <p class="game-desc">
-                        Accelerate through the arena, devour energy orbs, avoid wall collisions, and push your reaction times.
-                    </p>
+            <!-- 2. SNAKE -->
+            <a href="snakegame.html" class="arcade-card">
+                <div class="pixel-icon-wrap">
+                    <!-- Retro Green Pixel Snake -->
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 6H8C6.89543 6 6 6.89543 6 8V10C6 11.1046 6.89543 12 8 12H16C17.1046 12 18 12.8954 18 14V16C18 17.1046 17.1046 18 16 18H8" stroke="#3ec972" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="16" cy="5.5" r="1.2" fill="#ff4d4d"/>
+                        <circle cx="7" cy="18" r="1" fill="#fff"/>
+                    </svg>
                 </div>
-                <div class="card-action">
-                    <span>Play Snake</span>
-                    <span class="action-arrow">&rarr;</span>
-                </div>
+                <div class="game-card-title">SNAKE</div>
+                <div class="game-card-desc">Slither &amp; survive</div>
             </a>
 
-            <!-- Card 3: ArrowStorm -->
-            <a href="levels.html" class="game-card card-arrow">
-                <div>
-                    <div class="card-top">
-                        <div class="game-icon-box">🏹</div>
-                        <span class="game-badge">TOWER DEFENSE</span>
-                    </div>
-                    <div class="game-name">ARROWSTORM</div>
-                    <div class="game-genre">Tactical Siege</div>
-                    <p class="game-desc">
-                        Strategically place defensive ballistas, fortify chokepoints, manage gold economy, and repel enemy waves.
-                    </p>
+            <!-- 3. ARROWSTORM -->
+            <a href="levels.html" class="arcade-card">
+                <div class="pixel-icon-wrap">
+                    <!-- Vintage Gold Bow & Arrow -->
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 19L19 5M19 5H13M19 5V11" stroke="#e5be79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 8C9 5 15 5 18 8M8 18C5 15 5 9 8 6" stroke="#b98e51" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M19 5L5 19" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>
+                    </svg>
                 </div>
-                <div class="card-action">
-                    <span>Play ArrowStorm</span>
-                    <span class="action-arrow">&rarr;</span>
-                </div>
+                <div class="game-card-title">ARROWSTORM</div>
+                <div class="game-card-desc">Tower defense</div>
             </a>
 
         </div>
 
-        <!-- Footer Info & Live Status -->
-        <footer class="arcade-footer">
-            <div class="footer-credits">
-                &copy; 2026 <strong>PLAYZONE ARCADE</strong> &bull; Crafted with precision by 
-                <a href="https://github.com/Suhas1249" target="_blank" rel="noopener noreferrer">Suhas M R</a>
-            </div>
+        <!-- Ornate Bottom Slogan Divider -->
+        <div class="bottom-slogan-wrap">
+            <span class="slogan-line"></span>
+            <span class="slogan-text">❖ &nbsp; GOOD GAMES &bull; BETTER MOMENTS &nbsp; ❖</span>
+            <span class="slogan-line"></span>
+        </div>
 
-            <div class="footer-telemetry">
-                <span class="status-pill">
-                    <span style="font-size:8px;">●</span> SYSTEM 60FPS
-                </span>
-                <span>PRESS ANY GAME TO START</span>
-            </div>
+        <!-- Footer -->
+        <footer class="vintage-footer">
+            &copy; 2026 PLAYZONE &nbsp;|&nbsp; 
+            Made by <a href="https://instagram.com/mr_suhasreddy" target="_blank" rel="noopener noreferrer">@mr_suhasreddy</a> &nbsp;|&nbsp; 
+            Press Start to Continue
         </footer>
 
     </main>
 
-    <!-- Luxury Interactive Game Manual Modal -->
-    <div class="modal-overlay" id="manualModal" onclick="handleModalBackdropClick(event)">
+    <!-- Interactive Modal: About Games -->
+    <div class="modal-overlay" id="aboutModal" onclick="handleModalOverlayClick(event)">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 class="modal-title">ARCADE OPERATING MANUAL</h3>
-                <button class="modal-close" onclick="closeManualModal()">&times;</button>
-            </div>
-            
-            <div class="modal-item">
-                <h4 style="color:var(--gold-light);">🟡 PAC-MAN</h4>
-                <p>Use Arrow Keys / WASD to steer Pac-Man through the maze. Grab larger glowing Power Pellets to turn the tables and capture ghosts for multiplier bonus points.</p>
+                <h3 class="modal-title">❖ ARCADE MANUAL &amp; GUIDES</h3>
+                <button class="modal-close-btn" onclick="closeAboutModal()">&times;</button>
             </div>
 
-            <div class="modal-item">
-                <h4 style="color:var(--cyan-neon);">🐍 CYBER SNAKE</h4>
-                <p>Control the serpent with precision keys. Every orb ingested increases length and score velocity. Keep clear of the perimeter boundaries and your own tail.</p>
+            <div class="game-guide-item">
+                <h4>🟡 PAC-MAN (Classic Maze)</h4>
+                <p>Navigate the maze using Arrow Keys or WASD. Eat all the dots while evading Blinky, Pinky, Inky, and Clyde. Eat glowing power pellets to turn the ghosts blue and score bonus points!</p>
             </div>
 
-            <div class="modal-item">
-                <h4 style="color:var(--ruby-neon);">🏹 ARROWSTORM DEFENSE</h4>
-                <p>Click on empty grass tiles along the route to construct defensive archer turrets. Upgrade towers with gold earned from fallen waves to withstand boss sieges.</p>
+            <div class="game-guide-item">
+                <h4>🐍 SNAKE (Slither &amp; Survive)</h4>
+                <p>Steer the serpent through the arena. Each energy apple eaten increases your speed and body length. Master quick turns without hitting the perimeter walls or your own tail!</p>
+            </div>
+
+            <div class="game-guide-item">
+                <h4>🏹 ARROWSTORM (Tower Defense)</h4>
+                <p>Build and upgrade tactical archer ballistas along the fortress road. Manage your gold economy between waves and deploy special abilities to repel armored enemy waves.</p>
             </div>
         </div>
     </div>
 
-    <!-- Interactive Web Audio & Dynamic Starfield Script -->
+    <!-- Web Audio & Modal Interaction Script -->
     <script>
-        // 1. Starfield Particles Canvas Animation
-        const canvas = document.getElementById('starfield');
-        const ctx = canvas.getContext('2d');
-        let stars = [];
-        const STAR_COUNT = 90;
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Star {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.8 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.3;
-                this.speedY = Math.random() * 0.4 + 0.15;
-                this.opacity = Math.random() * 0.7 + 0.2;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-            }
-            draw() {
-                ctx.fillStyle = `rgba(229, 185, 95, ${this.opacity})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < STAR_COUNT; i++) {
-            stars.push(new Star());
-        }
-
-        function animateStars() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            stars.forEach(star => {
-                star.update();
-                star.draw();
-            });
-            requestAnimationFrame(animateStars);
-        }
-        animateStars();
-
-        // 2. Interactive Synthesized Audio (Web Audio API)
+        // Web Audio API Synthesizer for Vintage Click & Chime Feedback
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
 
-        function playBlip(freq = 520, type = 'sine', duration = 0.08) {
+        function playVintageTone(freq = 480, duration = 0.08) {
             try {
                 if (!audioCtx) audioCtx = new AudioContext();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
-                
+
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                
-                osc.type = type;
+
+                osc.type = 'triangle';
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(freq * 1.6, audioCtx.currentTime + duration);
-                
-                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.3, audioCtx.currentTime + duration);
+
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-                
+
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-                
+
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
             } catch (e) {}
         }
 
-        // Attach sound effects to interactive cards and buttons
-        document.querySelectorAll('.game-card, .btn-primary, .btn-secondary').forEach(el => {
-            el.addEventListener('mouseenter', () => playBlip(440, 'triangle', 0.06));
-            el.addEventListener('click', () => playBlip(780, 'sine', 0.12));
+        document.querySelectorAll('.arcade-card, .btn-start-playing, .btn-about-games').forEach(btn => {
+            btn.addEventListener('mouseenter', () => playVintageTone(520, 0.05));
+            btn.addEventListener('click', () => playVintageTone(780, 0.1));
         });
 
-        // 3. Modal Controls
-        function openManualModal() {
-            const modal = document.getElementById('manualModal');
+        // Modal Controls
+        function openAboutModal() {
+            const modal = document.getElementById('aboutModal');
             modal.classList.add('active');
-            playBlip(620, 'sine', 0.1);
+            playVintageTone(650, 0.1);
         }
 
-        function closeManualModal() {
-            const modal = document.getElementById('manualModal');
+        function closeAboutModal() {
+            const modal = document.getElementById('aboutModal');
             modal.classList.remove('active');
-            playBlip(320, 'sine', 0.08);
+            playVintageTone(380, 0.07);
         }
 
-        function handleModalBackdropClick(e) {
-            if (e.target.id === 'manualModal') {
-                closeManualModal();
+        function handleModalOverlayClick(e) {
+            if (e.target.id === 'aboutModal') {
+                closeAboutModal();
             }
         }
 
-        // ESC key listener for modal
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeManualModal();
+            if (e.key === 'Escape') closeAboutModal();
         });
     </script>
 </body>
