@@ -3,202 +3,550 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArrowStorm Defense - Select Game</title>
+    <title>PLAYZONE — Select Game</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-light: radial-gradient(circle at top, #ffe0f0, #ffd27f);
-            --text-light: #222;
-            --button-light: linear-gradient(135deg, #ff2e92, #ffb300);
+            --gold-light: #fef0cd;
+            --gold-bright: #ecd3a7;
+            --gold-main: #d8b27c;
+            --gold-deep: #b98e51;
+            
+            --bg-void: #0d0a08;
+            --card-bg: rgba(14, 10, 8, 0.88);
+            --card-inner: rgba(18, 14, 11, 0.78);
+            
+            --text-cream: #f4ecdf;
+            --text-gold: #d8b27c;
+            --text-muted: #a69685;
+            --text-dark: #1b120a;
+            
+            --border-gold: rgba(216, 178, 124, 0.35);
+            --border-subtle: rgba(216, 178, 124, 0.18);
+            
+            --font-serif: 'Cinzel', Georgia, serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-editorial: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
         }
 
         body {
-            margin: 0;
-            background: var(--bg-light);
-            font-family: Arial, sans-serif;
-            color: var(--text-light);
+            background-color: var(--bg-void);
+            background-image: 
+                radial-gradient(circle at center, rgba(14, 10, 8, 0.4) 0%, rgba(8, 6, 4, 0.88) 100%),
+                url('vintage_select_bg.jpg');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            overflow: hidden;
+            justify-content: center;
+            font-family: var(--font-body);
+            color: var(--text-cream);
+            padding: 40px 20px;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        #wrapper {
+        /* Ambient Room Vignette */
+        .vignette-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.85);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Central Vintage Luxury Card Container */
+        .select-card-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 860px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 26px;
+            border: 1px solid var(--border-gold);
+            outline: 1px solid var(--border-subtle);
+            outline-offset: -8px;
+            box-shadow: 
+                0 30px 100px rgba(0, 0, 0, 0.92),
+                0 0 50px rgba(185, 142, 81, 0.12),
+                inset 0 0 40px rgba(0, 0, 0, 0.6);
+            padding: 44px 40px;
+            text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 100%;
-            height: 100%;
+            transition: all 0.4s ease;
         }
 
-        .panel {
-            text-align: center;
-            max-width: 900px;
-            padding: 30px 20px;
+        .select-card-wrapper:hover {
+            box-shadow: 
+                0 35px 110px rgba(0, 0, 0, 0.95),
+                0 0 70px rgba(216, 178, 124, 0.2),
+                inset 0 0 40px rgba(0, 0, 0, 0.7);
+            border-color: rgba(216, 178, 124, 0.55);
         }
 
-        .big-title {
-            font-size: 64px;
-            margin-bottom: 10px;
-            letter-spacing: 6px;
-            color: #4a148c;
-            text-shadow: 0 0 25px #ff2e92, 0 0 50px #00e1ff;
+        /* Ornate Corner Brass Filigrees */
+        .corner-filigree {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            opacity: 0.85;
         }
+        .corner-tl { top: 12px; left: 12px; }
+        .corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+        .corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+        .corner-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
 
-        .subtitle {
-            font-size: 26px;
-            margin-bottom: 20px;
-            color: #ff2e92;
-            text-shadow: 0 0 10px #ffe082;
-        }
-
-        .btn {
-            padding: 16px 45px;
-            margin: 12px;
-            background: var(--button-light);
-            border-radius: 15px;
-            border: none;
-            font-size: 22px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(255, 111, 0, 0.7);
-            transition: all 0.3s ease;
-            color: black;
-        }
-
-        .btn:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 0 40px white;
-        }
-
-        .game-grid {
+        /* Top Emblem & Established Tag */
+        .top-emblem-wrap {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 8px;
         }
 
-        .game-btn {
-            width: 120px;
-            height: 120px;
-            border-radius: 20px;
-            border: 6px solid #4a148c;
-            cursor: pointer;
-            background-size: cover;
-            background-position: center;
-            background-color: #1a1a1a;
-            position: relative;
+        .gamepad-icon-gold {
+            width: 36px;
+            height: 22px;
+            color: var(--gold-bright);
+            filter: drop-shadow(0 2px 8px rgba(216, 178, 124, 0.5));
+            margin-bottom: 6px;
+        }
+
+        .est-line-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-serif);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            color: var(--gold-main);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .est-rule {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+        }
+
+        .top-sub-motto {
+            font-family: var(--font-serif);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.32em;
+            color: var(--gold-bright);
+            text-transform: uppercase;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Main Select Game Title */
+        .select-title {
+            font-family: var(--font-serif);
+            font-size: 4.4rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            line-height: 1.15;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            background: linear-gradient(
+                180deg, 
+                #ffffff 0%, 
+                #fff2d1 22%, 
+                #ecd3a7 45%, 
+                #d8b27c 65%, 
+                #a8793b 88%, 
+                #5a3d1b 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 18px rgba(216, 178, 124, 0.4)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.95));
             transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(255, 179, 0, 0.5);
+        }
+
+        .select-title:hover {
+            filter: drop-shadow(0 6px 26px rgba(216, 178, 124, 0.65)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.95));
+        }
+
+        /* Choose your adventure subtitle */
+        .select-subtitle {
+            font-family: var(--font-editorial);
+            font-size: 1.25rem;
+            color: var(--text-cream);
+            font-style: italic;
+            margin-bottom: 34px;
+            opacity: 0.92;
+        }
+
+        /* 3 Game Selection Cards */
+        .game-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 34px;
+        }
+
+        .game-select-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 28px 18px 22px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .game-select-card:hover {
+            background: rgba(32, 24, 18, 0.92);
+            border-color: var(--gold-main);
+            transform: translateY(-6px);
+            box-shadow: 
+                0 18px 40px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(216, 178, 124, 0.25);
+        }
+
+        /* Center Card Highlighted State (ArrowStorm) */
+        .game-select-card.card-featured {
+            border: 2px solid var(--gold-main);
+            box-shadow: 
+                0 12px 35px rgba(0, 0, 0, 0.7),
+                0 0 28px rgba(216, 178, 124, 0.35);
+        }
+
+        .game-select-card.card-featured:hover {
+            box-shadow: 
+                0 20px 45px rgba(0, 0, 0, 0.85),
+                0 0 35px rgba(216, 178, 124, 0.5);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .game-icon-holder {
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease;
         }
 
-        .game-btn:hover {
-            transform: scale(1.15) rotate(-5deg);
-            box-shadow: 0 0 50px #00e1ff;
+        .game-select-card:hover .game-icon-holder {
+            transform: scale(1.12);
         }
 
-        .game-btn span {
-            position: absolute;
-            bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.85);
-            color: white;
-            padding: 5px 10px;
-            border-radius: 10px;
-            font-size: 14px;
+        /* Pill Badge / Button inside card */
+        .game-pill-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(10, 7, 5, 0.85);
+            border: 1px solid rgba(216, 178, 124, 0.35);
+            border-radius: 12px;
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 8px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.25s ease;
+        }
+
+        .game-select-card:hover .game-pill-btn {
+            background: linear-gradient(180deg, #ecd3a7 0%, #d8b27c 100%);
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 4px 15px rgba(216, 178, 124, 0.4);
+        }
+
+        .game-card-genre {
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Bottom "Back to Main Menu" Button */
+        .btn-back-menu {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 36px;
+            background: rgba(22, 16, 12, 0.85);
+            color: var(--gold-bright);
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 100px;
+            border: 1px solid rgba(216, 178, 124, 0.45);
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: all 0.28s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            margin-bottom: 28px;
+        }
+
+        .btn-back-menu:hover {
+            background: rgba(38, 28, 20, 0.95);
+            border-color: var(--gold-bright);
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(216, 178, 124, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* Ornate Bottom Slogan Divider */
+        .bottom-slogan-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .slogan-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(216, 178, 124, 0.4), transparent);
+        }
+
+        .slogan-text {
+            font-family: var(--font-serif);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            opacity: 0.85;
             white-space: nowrap;
-            font-weight: bold;
-            z-index: 2;
         }
 
-        /* Pac-Man specific styling */
-        .pacman-btn {
-            background: radial-gradient(circle at center, #000033, #000000);
+        /* Responsive Breakpoints */
+        @media (max-width: 800px) {
+            .select-card-wrapper {
+                padding: 36px 22px;
+                border-radius: 20px;
+            }
+            .select-title {
+                font-size: 3.2rem;
+            }
+            .game-selection-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .bottom-slogan-wrap {
+                display: none;
+            }
         }
 
-        .pacman-icon {
-            font-size: 50px;
-            filter: drop-shadow(0 0 10px #ffff00);
-        }
-
-        /* Snake specific styling */
-        .snake-btn {
-            background: radial-gradient(circle at center, #001a00, #000000);
-        }
-
-        .snake-icon {
-            font-size: 50px;
-            filter: drop-shadow(0 0 10px #00ff00);
-        }
-
-        /* ArrowStorm will use the image */
-
-        @media (max-width: 768px) {
-            .big-title { font-size: 42px; letter-spacing: 3px; }
-            .subtitle { font-size: 20px; }
-            .btn { font-size: 18px; padding: 14px 30px; }
-            .game-btn { width: 100px; height: 100px; }
-            .pacman-icon, .snake-icon { font-size: 40px; }
+        @media (max-width: 480px) {
+            .select-title {
+                font-size: 2.6rem;
+            }
+            .select-subtitle {
+                font-size: 1.05rem;
+            }
+            .btn-back-menu {
+                width: 100%;
+                font-size: 0.85rem;
+                padding: 12px 18px;
+            }
         }
     </style>
 </head>
-
 <body>
-<div id="wrapper">
-    <div class="panel">
 
-        <div class="big-title">Select Game</div>
-        <div class="subtitle">Choose your adventure!</div>
+    <!-- Ambient Vignette Layer -->
+    <div class="vignette-overlay"></div>
 
-        <div class="game-grid">
+    <!-- Main Select Game Plaque Container -->
+    <main class="select-card-wrapper">
+        
+        <!-- Ornate Corner Filigree SVG Ornaments -->
+        <svg class="corner-filigree corner-tl" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
+        <svg class="corner-filigree corner-tr" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
+        <svg class="corner-filigree corner-bl" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
+        <svg class="corner-filigree corner-br" viewBox="0 0 32 32" fill="none">
+            <path d="M2 30V10C2 5.58172 5.58172 2 10 2H30M6 30V14C6 9.58172 9.58172 6 14 6H30" stroke="#d8b27c" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2.5" fill="#d8b27c"/>
+        </svg>
 
-            <!-- Pac-Man Game -->
-            <button class="game-btn pacman-btn"
-                onclick="window.location.href='pindex.html'">
-                <div class="pacman-icon">🟡</div>
-                <span>Pac-Man</span>
-            </button>
+        <!-- Top Emblem & Established Tag -->
+        <div class="top-emblem-wrap">
+            <svg class="gamepad-icon-gold" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.5 7.5C19.5 7.5 21 9 21 11v4c0 1.7-1.3 3-3 3-1.2 0-2.3-.7-2.8-1.8L14.4 14H9.6l-.8 2.2C8.3 17.3 7.2 18 6 18c-1.7 0-3-1.3-3-3v-4c0-2 1.5-3.5 3.5-3.5h11zM9 10H8V9H7v1H6v1h1v1h1v-1h1v-1zm7.5 1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm1.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm0 3a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm1.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/>
+            </svg>
+            
+            <div class="est-line-wrap">
+                <span class="est-rule"></span>
+                <span>EST. 2026</span>
+                <span class="est-rule"></span>
+            </div>
 
-            <!-- ArrowStorm Defense -->
-            <button class="game-btn"
-                style="background-image:url('https://www.shutterstock.com/image-illustration/medieval-tower-cannon-game-single-260nw-1559802200.jpg');"
-                onclick="window.location.href='index1.html'">
-                <span>ArrowStorm</span>
-            </button>
+            <div class="top-sub-motto">
+                <span>PLAY</span>
+                <span>&bull;</span>
+                <span>EXPLORE</span>
+                <span>&bull;</span>
+                <span>ENJOY</span>
+            </div>
+        </div>
 
-            <!-- Snake Game -->
-            <button class="game-btn snake-btn"
-                onclick="window.location.href='snakegame.html'">
-                <div class="snake-icon">🐍</div>
-                <span>Snake Game</span>
-            </button>
+        <!-- Title -->
+        <h1 class="select-title">Select Game</h1>
+
+        <!-- Subtitle -->
+        <div class="select-subtitle">Choose your adventure!</div>
+
+        <!-- 3 Game Selection Cards Grid -->
+        <div class="game-selection-grid">
+            
+            <!-- 1. Pac-Man -->
+            <a href="pacman_grid.html" class="game-select-card" id="cardPacman">
+                <div class="game-icon-holder">
+                    <!-- Crisp Pixel Gold Pacman -->
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none">
+                        <circle cx="10" cy="12" r="8" fill="#e5be79"/>
+                        <path d="M10 12L18 8V16L10 12Z" fill="#120e0b"/>
+                        <circle cx="16" cy="12" r="1.5" fill="#ecd3a7"/>
+                        <circle cx="21" cy="12" r="1.5" fill="#ecd3a7"/>
+                    </svg>
+                </div>
+                <div class="game-pill-btn">Pac-Man</div>
+                <div class="game-card-genre">Classic maze chase</div>
+            </a>
+
+            <!-- 2. ArrowStorm (Featured Center Card) -->
+            <a href="index1.html" class="game-select-card card-featured" id="cardArrow">
+                <div class="game-icon-holder">
+                    <!-- Medieval Castle Fortress with Flag & Arrow -->
+                    <svg width="52" height="52" viewBox="0 0 32 32" fill="none">
+                        <!-- Castle Base -->
+                        <path d="M6 26H26V16H22V19H18V16H14V19H10V16H6V26Z" fill="#c49d67"/>
+                        <!-- Castle Battlements / Brick lines -->
+                        <path d="M7 10H11V14H7V10ZM14 10H18V14H14V10ZM21 10H25V14H21V10Z" fill="#e5be79"/>
+                        <!-- Center Tower Shield / Crest -->
+                        <rect x="13" y="19" width="6" height="7" rx="1" fill="#8e2828"/>
+                        <path d="M16 20V25M14 22H18" stroke="#fef0cd" stroke-width="1"/>
+                        <!-- Gold Arrow in Flight -->
+                        <path d="M20 12L28 4M28 4H23M28 4V9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="game-pill-btn">ArrowStorm</div>
+                <div class="game-card-genre">Tower defense</div>
+            </a>
+
+            <!-- 3. Snake Game -->
+            <a href="snakegame.html" class="game-select-card" id="cardSnake">
+                <div class="game-icon-holder">
+                    <!-- Retro Green Pixel Snake -->
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 6H8C6.89543 6 6 6.89543 6 8V10C6 11.1046 6.89543 12 8 12H16C17.1046 12 18 12.8954 18 14V16C18 17.1046 17.1046 18 16 18H8" stroke="#3ec972" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="16" cy="5.5" r="1.3" fill="#ff4d4d"/>
+                        <circle cx="7" cy="18" r="1.1" fill="#fff"/>
+                    </svg>
+                </div>
+                <div class="game-pill-btn">Snake Game</div>
+                <div class="game-card-genre">Slither &amp; survive</div>
+            </a>
 
         </div>
 
-        <div style="margin-top:25px;">
-            <button id="backFrontBtn" class="btn">Back to Main Menu</button>
+        <!-- Back to Main Menu Button -->
+        <a href="index.html" class="btn-back-menu" id="backMenuBtn">
+            <span>&larr;</span>
+            <span>Back to Main Menu</span>
+        </a>
+
+        <!-- Ornate Bottom Slogan Divider -->
+        <div class="bottom-slogan-wrap">
+            <span class="slogan-line"></span>
+            <span class="slogan-text">❖ &nbsp; SIMPLE GAMES &bull; BIG HAPPINESS &nbsp; ❖</span>
+            <span class="slogan-line"></span>
         </div>
 
-    </div>
-</div>
+    </main>
 
-<script>
-    function playGame(gameUrl) {
-        localStorage.setItem('selectedGame', gameUrl);
-        window.location.href = gameUrl;
-    }
+    <!-- Web Audio Interaction Script -->
+    <script>
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
 
-    document.getElementById('backFrontBtn').onclick = () => {
-        window.location.href = 'index.html';
-    };
-</script>
+        function playVintageBlip(freq = 480, duration = 0.08) {
+            try {
+                if (!audioCtx) audioCtx = new AudioContext();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
 
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.3, audioCtx.currentTime + duration);
+
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        document.querySelectorAll('.game-select-card, .btn-back-menu').forEach(btn => {
+            btn.addEventListener('mouseenter', () => playVintageBlip(520, 0.05));
+            btn.addEventListener('click', () => playVintageBlip(780, 0.1));
+        });
+    </script>
 </body>
 </html>
