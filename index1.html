@@ -2,178 +2,412 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ArrowStorm Defense – Color Flip</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArrowStorm Defense — Color Burst Edition</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg-dark: radial-gradient(circle at top, #050509, #3a3a5a);
-      --bg-light: radial-gradient(circle at top, #ffe0f0, #ffd27f);
-      --text-dark: #fff;
-      --text-light: #222;
-      --button-dark: linear-gradient(135deg, #00e1ff, #00ff88);
-      --button-light: linear-gradient(135deg, #ff2e92, #ffb300);
-      --overlay-dark: rgba(0, 0, 0, 0.85);
-      --overlay-light: rgba(255, 255, 255, 0.9);
+      --gold-light: #fef0cd;
+      --gold-bright: #ecd3a7;
+      --gold-main: #d8b27c;
+      --gold-deep: #b98e51;
+      --gold-dark: #644419;
+
+      --bronze-dark: #2a1b12;
+      --bg-void: #0d0a08;
+      
+      --text-cream: #fbf6ec;
+      --text-gold: #d8b27c;
+      --text-dark: #24160c;
+      
+      --font-title: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      --font-serif: 'Cinzel', Georgia, serif;
+      --font-body: 'Outfit', sans-serif;
+      --font-editorial: 'Playfair Display', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: var(--font-body);
+      background-color: var(--bg-void);
+      background-image: url('arrowstorm_bg.png');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
       overflow: hidden;
-      transition: background 0.3s ease;
-    }
-
-    body.dark-mode {
-      background: var(--bg-dark);
-      color: var(--text-dark);
-    }
-
-    body.light-mode {
-      background: var(--bg-light);
-      color: var(--text-light);
+      color: var(--text-cream);
+      position: relative;
     }
 
     #wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
     }
 
+    /* Ambient Vignette Overlay */
+    .ambient-vignette {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Right Theme Toggle */
+    #theme-toggle {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: rgba(18, 13, 10, 0.85);
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(216, 178, 124, 0.45);
+      border-radius: 100px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      z-index: 30;
+      transition: all 0.25s ease;
+    }
+
+    #theme-toggle:hover {
+      background: rgba(35, 25, 18, 0.95);
+      border-color: var(--gold-bright);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(216, 178, 124, 0.35);
+    }
+
+    /* In-Game HUD Bar */
     #hud {
-      margin-bottom: 6px;
-      font-size: 14px;
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
       display: none;
-      z-index: 10;
+      z-index: 25;
+      background: rgba(14, 10, 8, 0.92);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 10px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(216, 178, 124, 0.2);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
     }
 
-    #hud span { margin-right: 12px; }
+    #hud span {
+      margin-right: 14px;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
     #hud button {
-      padding: 4px 10px;
+      padding: 6px 14px;
       margin-left: 6px;
       cursor: pointer;
-      border-radius: 4px;
-      border: none;
-      font-size: 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 178, 124, 0.4);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      color: #fff;
     }
 
-    #addTowerBtn { background: #00bfff; color: #fff; }
-    #addMageBtn { background: #ff00ff; color: #fff; }
-    #addCannonBtn { background: #ff5722; color: #fff; }
-    #startWaveBtn { background: #28a745; color: #fff; }
-    #backGameBtn { background: #6c757d; color: #fff; }
-    #upgradeBtn { background: #ffd700; color: #000; }
-    #game { background: transparent; border: 2px solid #fff; z-index: 5; }
+    #addTowerBtn { background: linear-gradient(180deg, #1b6d92, #0d3b50); }
+    #addMageBtn { background: linear-gradient(180deg, #7c2491, #481255); }
+    #addCannonBtn { background: linear-gradient(180deg, #964218, #5e2409); }
+    #upgradeBtn { background: linear-gradient(180deg, #ecd3a7, #d8b27c); color: #000; border-color: #fff; }
+    #startWaveBtn { background: linear-gradient(180deg, #2a833e, #134e21); }
+    #backGameBtn { background: rgba(255, 255, 255, 0.1); }
 
-    .center-panel {
-      text-align: center;
+    #hud button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(216, 178, 124, 0.4);
+      border-color: var(--gold-bright);
+    }
+
+    /* Game Canvas */
+    #game {
+      background: rgba(10, 7, 5, 0.85);
+      border: 2px solid var(--gold-main);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(216, 178, 124, 0.2);
+      z-index: 5;
+    }
+
+    /* Home Screen Center Stage */
+    #homeScreen {
       position: absolute;
       width: 100%;
       height: 100%;
-      z-index: 2;
-    }
-
-    /* Home Screen */
-    #homeScreen {
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      z-index: 15;
       text-align: center;
       padding: 20px;
-    }
-
-    #homeScreen::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(255, 255, 255, 0.25);
-      z-index: 1;
     }
 
     .home-content {
       position: relative;
       z-index: 2;
-      max-width: 900px;
-    }
-
-    .big-title {
-      font-size: 72px;
-      margin-bottom: 10px;
-      text-shadow: 0 0 25px #ff2e92, 0 0 50px #00e1ff;
-      color: #4a148c;
-      letter-spacing: 8px;
-      animation: glow 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes glow {
-      from { text-shadow: 0 0 20px #ff2e92, 0 0 40px #00e1ff; }
-      to   { text-shadow: 0 0 40px #ff2e92, 0 0 80px #00e1ff; }
-    }
-
-    .subtitle {
-      font-size: 32px;
-      margin-bottom: 20px;
-      color: #ff2e92;
-      text-shadow: 0 0 15px #ffe082;
-    }
-
-    .description {
-      max-width: 700px;
-      margin: 0 auto 40px;
-      font-size: 20px;
-      line-height: 1.6;
-      color: #3e2723;
-    }
-
-    .decor-icons {
+      max-width: 860px;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Crown & Tower Defense Tag */
+    .top-crown-icon {
+      font-size: 1.8rem;
+      color: var(--gold-main);
+      filter: drop-shadow(0 2px 10px rgba(216, 178, 124, 0.6));
+      margin-bottom: 4px;
+    }
+
+    .top-tower-tag-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tag-rule {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    }
+
+    /* Grand ArrowStorm Title */
+    .big-title {
+      font-family: var(--font-title);
+      font-size: 4.8rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      margin-bottom: 4px;
+      color: #3b2210;
+      background: linear-gradient(
+        180deg, 
+        #2a1408 0%, 
+        #3b1e0d 25%, 
+        #522d14 55%, 
+        #2c1509 85%, 
+        #120703 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: 
+        drop-shadow(0 3px 0 #d8b27c) 
+        drop-shadow(0 6px 1px rgba(0, 0, 0, 0.8))
+        drop-shadow(0 12px 25px rgba(216, 178, 124, 0.4));
+      transition: all 0.3s ease;
+    }
+
+    .big-title:hover {
+      filter: 
+        drop-shadow(0 3px 0 #ffd778) 
+        drop-shadow(0 8px 1px rgba(0, 0, 0, 0.9))
+        drop-shadow(0 16px 35px rgba(216, 178, 124, 0.6));
+    }
+
+    /* Subtitle: COLOR BURST EDITION! */
+    .color-burst-subtitle {
+      display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 50px;
-      margin-bottom: 50px;
-      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 16px;
     }
 
-    .decor-icons img {
-      width: 140px;
-      height: 140px;
-      border-radius: 30%;
-      border: 5px solid #ffb300;
-      box-shadow: 0 0 30px rgba(255, 183, 77, 0.9);
-      transition: transform 0.4s ease;
+    /* Description */
+    .description {
+      max-width: 620px;
+      font-family: var(--font-editorial);
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: #3d2618;
+      margin-bottom: 24px;
+      font-weight: 600;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
-    .decor-icons img:hover {
-      transform: scale(1.15) rotate(-5deg);
+    /* Center Tower Icon Box */
+    .tower-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 28px;
     }
 
-    .btn {
-      padding: 18px 50px;
-      margin: 12px;
-      background: var(--button-light);
-      border-radius: 15px;
-      border: none;
-      color: #000;
-      font-size: 26px;
-      font-weight: bold;
+    .flank-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b98e51, transparent);
+    }
+
+    .flank-diamond {
+      color: #b98e51;
+      font-size: 0.8rem;
+    }
+
+    .tower-gold-frame {
+      width: 130px;
+      height: 130px;
+      border-radius: 26px;
+      border: 3px solid #d8b27c;
+      outline: 1px solid rgba(255, 255, 255, 0.4);
+      outline-offset: -5px;
+      background: radial-gradient(circle at center, #fff3dc, #e5be79);
+      box-shadow: 
+        0 14px 35px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(216, 178, 124, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .tower-gold-frame:hover {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 
+        0 18px 45px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(216, 178, 124, 0.65);
+    }
+
+    .tower-gold-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Main Play Button */
+    .btn-play-vintage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 54px;
+      background: linear-gradient(
+        180deg, 
+        #3b2010 0%, 
+        #291508 50%, 
+        #190c04 100%
+      );
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      border: 2px solid var(--gold-main);
+      outline: 1px solid rgba(255, 255, 255, 0.3);
+      outline-offset: -4px;
+      box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.75),
+        0 4px 15px rgba(216, 178, 124, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 111, 0, 0.7);
-      transition: all 0.4s ease;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-bottom: 24px;
     }
 
-    .btn:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 0 50px rgba(255, 255, 255, 1);
+    .btn-play-vintage:hover {
+      transform: translateY(-3px) scale(1.02);
+      background: linear-gradient(
+        180deg, 
+        #522e18 0%, 
+        #381c0c 50%, 
+        #220f06 100%
+      );
+      border-color: #fffae8;
+      color: #ffffff;
+      box-shadow: 
+        0 18px 45px rgba(0, 0, 0, 0.85),
+        0 6px 25px rgba(216, 178, 124, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
-    /* Overlay & Theme Toggle */
+    .play-arrow-icon {
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+    }
+
+    /* Lower Slogan */
+    .bottom-slogan-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .bottom-slogan-text {
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    /* Overlay Modal (Victory / Game Over) */
     #overlay {
       position: absolute;
       display: none;
@@ -181,44 +415,78 @@
       left: 50%;
       transform: translate(-50%, -50%);
       text-align: center;
-      background: var(--overlay-light);
-      padding: 20px 30px;
-      border-radius: 8px;
-      border: 1px solid #666;
-      color: #000;
-      z-index: 20;
-    }
-
-    #theme-toggle {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      padding: 10px 20px;
-      background: #333;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 16px;
+      background: rgba(14, 10, 8, 0.95);
+      border: 2px solid var(--gold-main);
+      border-radius: 20px;
+      padding: 34px 44px;
+      color: var(--text-cream);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 40px rgba(216, 178, 124, 0.3);
       z-index: 30;
+      backdrop-filter: blur(16px);
+      max-width: 480px;
+      width: 90%;
     }
 
-    #theme-toggle.light-mode {
-      background: #f5f5f5;
-      color: #333;
+    #resultTitle {
+      font-family: var(--font-title);
+      font-size: 2.2rem;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    #resultDetails {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-cream);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    .btn-modal {
+      display: inline-block;
+      padding: 12px 28px;
+      margin: 6px;
+      background: linear-gradient(180deg, #ecd3a7 0%, #d8b27c 100%);
+      color: #000;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      border: 1px solid #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-modal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(216, 178, 124, 0.5);
     }
 
     @media (max-width: 768px) {
-      .big-title { font-size: 48px; letter-spacing: 4px; }
-      .subtitle { font-size: 24px; }
-      .description { font-size: 18px; }
-      .decor-icons img { width: 100px; height: 100px; }
-      .btn { font-size: 22px; padding: 16px 40px; }
+      .big-title { font-size: 3.2rem; }
+      .description { font-size: 1rem; }
+      .tower-gold-frame { width: 100px; height: 100px; }
+      .btn-play-vintage { font-size: 1.1rem; padding: 14px 40px; }
+      #hud { font-size: 0.75rem; padding: 8px 12px; }
     }
   </style>
 </head>
-<body class="light-mode">
+<body>
+  <div class="ambient-vignette"></div>
+
   <div id="wrapper">
+    
+    <!-- Top Right Theme Toggle -->
+    <button id="theme-toggle">
+      <span>🌙</span>
+      <span>Toggle Theme</span>
+    </button>
+
+    <!-- In-Game Interactive HUD Bar -->
     <div id="hud">
       <span id="livesText">Lives: 10</span>
       <span id="waveText">Wave: 0 / 2</span>
@@ -232,35 +500,76 @@
       <button id="backGameBtn">Back</button>
     </div>
 
+    <!-- Tower Defense Game Canvas -->
     <canvas id="game" width="1000" height="500"></canvas>
 
-    <div id="homeScreen" class="center-panel">
+    <!-- Home Screen Menu Matching User Reference Image -->
+    <div id="homeScreen">
       <div class="home-content">
-        <div class="big-title">ArrowStorm Defense</div>
-        <div class="subtitle">Color Burst Edition!</div>
+        
+        <!-- Top Crown & Tower Defense Badge -->
+        <div class="top-crown-icon">👑</div>
+        <div class="top-tower-tag-wrap">
+          <span class="tag-rule"></span>
+          <span>TOWER DEFENSE</span>
+          <span class="tag-rule"></span>
+        </div>
+
+        <!-- Grand Title -->
+        <h1 class="big-title">ArrowStorm Defense</h1>
+
+        <!-- Slogan -->
+        <div class="color-burst-subtitle">
+          <span>❖</span>
+          <span>COLOR BURST EDITION!</span>
+          <span>❖</span>
+        </div>
+
+        <!-- Description -->
         <p class="description">
           Defend your rainbow realms from waves of dragons along neon paths with dark crystal towers!
         </p>
 
-        <div class="decor-icons">
-         <img src="https://www.shutterstock.com/image-illustration/medieval-tower-cannon-game-single-260nw-1559802200.jpg" alt="Cannon Tower">
+        <!-- Center Tower Icon with Flank Lines -->
+        <div class="tower-preview-row">
+          <div class="flank-line"></div>
+          <span class="flank-diamond">❖</span>
+
+          <div class="tower-gold-frame">
+            <img src="https://www.shutterstock.com/image-illustration/medieval-tower-cannon-game-single-260nw-1559802200.jpg" alt="ArrowStorm Cannon Tower" />
           </div>
 
-        <button id="playBtn" class="btn">Play</button>
+          <span class="flank-diamond">❖</span>
+          <div class="flank-line"></div>
+        </div>
+
+        <!-- Play Button -->
+        <button id="playBtn" class="btn-play-vintage">
+          <span class="play-arrow-icon">&#9654;</span>
+          <span>Play</span>
+        </button>
+
+        <!-- Bottom Slogan -->
+        <div class="bottom-slogan-wrap">
+          <div class="flank-line" style="width:40px;"></div>
+          <span class="bottom-slogan-text">SMALL TOWERS &bull; BIG LEGENDS</span>
+          <div class="flank-line" style="width:40px;"></div>
+        </div>
+
       </div>
     </div>
 
+    <!-- Victory / Game Over Overlay -->
     <div id="overlay">
       <h2 id="resultTitle"></h2>
       <p id="resultDetails"></p>
-      <button id="nextLevelBtn" class="btn">Next Level</button>
-      <button id="backToLevelsBtn" class="btn">Back to Menu</button>
+      <button id="nextLevelBtn" class="btn-modal">Next Level</button>
+      <button id="backToLevelsBtn" class="btn-modal">Back to Menu</button>
     </div>
 
-    <button id="theme-toggle">Toggle Theme</button>
   </div>
 
-  <script>
+<script>
     // Polyfill for roundRect
     if (!CanvasRenderingContext2D.prototype.roundRect) {
       CanvasRenderingContext2D.prototype.roundRect = function (x, y, width, height, radii) {
@@ -1106,3 +1415,4 @@
   </script>
 </body>
 </html>
+
